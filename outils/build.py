@@ -59,13 +59,18 @@ def ext(name):
     m = re.search(r"\.(\w+)$", name)
     return m.group(1).upper() if m else ""
 
+# fichiers Drive remplacés par une version corrigée (ancien id -> nouvel id)
+REMPLACE_DRIVE = {
+    "1N4cz9giDiG25T83LHuxl2gDYRK-K0I4d": "1GSkzvu2XKSsQuIPlBHebjTBjnLOWpVbX",  # LAN-masque-IP-Fi : Kervallon -> PMF
+}
+
 def doc(b, titre=None, sous=None, typ=None):
     name = re.sub(r"^Drive, ", "", b["name"])
     t = typ or dtype(name)
     e = ext(name)
     s = sous or {"VIDEO": "Vidéo", "FICHIER": f"Fichier {e} à télécharger"}.get(t, f"Document {e}".strip())
     mode = "dl" if e in ("ODS", "FLS", "URL") else "view"
-    return {"k": t, "t": titre or pretty(name), "s": s, "drive": b["id"], "mode": mode}
+    return {"k": t, "t": titre or pretty(name), "s": s, "drive": REMPLACE_DRIVE.get(b["id"], b["id"]), "mode": mode}
 
 SLIDES_ID = "1ydoKChR1IFuJVgbmaVKjpNWMtDw3E-uu6RLZyijVxrU"
 SLIDES_COPY = f"https://docs.google.com/presentation/d/{SLIDES_ID}/copy"
