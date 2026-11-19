@@ -164,6 +164,8 @@ s2 = {"id": "seq2", "n": "2", "t": "Le réseau informatique",
       "seances": []}
 p = drives(14)
 s2["seances"].append({"t": "Séance 1 — Découvrir le réseau", "img": imgs(14), "items": [
+    # page écrite à la main (dans le dépôt, pas dans l'export du Google Site)
+    {"k": "ACTIVITE", "t": "Notre présentation d'équipe — à compléter", "s": "Investigations : on répond aux problématiques avec du texte et un schéma, puis on présente", "h": "seq2/00_Seance1_Presentation_reseau.html"},
     doc(p[0], "Fiche de la séance 1", "Document (PDF)", "DOC"),
     doc(p[1], "Le réseau du collège PMF", "Fiche (PDF)", "DOC"),
     {"k": "VIDEO", "t": "Vidéo : comment fonctionne un réseau ?", "s": "Vidéo YouTube", "yt": "5AVY6E-7yCc"},

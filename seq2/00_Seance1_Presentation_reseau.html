@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 1 — Notre présentation sur le réseau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5F8;--card:#fff;--ink:#15314D;--soft:#4A6178;--blue:#0B6BB8;--blue2:#0A4F8A;--line:#C9D6E3;
+--ok:#1F7A45;--okbg:#E1F2E7;--amber:#9A5B00;--amberbg:#FFF0D1;--red:#D7263D;--r:12px;
+--sans:"Lexend",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 90px}
+header.top{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:16px}
+header.top h1{margin:0 0 6px;font-size:1.6rem}header.top p{margin:4px 0;opacity:.95}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 14px}
+.box h2{margin:0 0 8px;font-size:1.15rem;color:var(--blue2)}
+.res{display:flex;flex-wrap:wrap;gap:8px}
+.res a{background:#E8F0F7;border:1px solid var(--line);border-radius:99px;padding:7px 14px;text-decoration:none;color:var(--blue2);font-weight:600;font-size:.92rem}
+.res a:hover{background:#d8e7f5}
+.team{display:grid;grid-template-columns:1fr 2fr 120px;gap:10px}
+label.f{display:block;font-weight:600;font-size:.9rem;margin:8px 0 4px}
+input[type=text],textarea{width:100%;font:inherit;color:inherit;border:2px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--blue)}
+textarea{min-height:84px;resize:vertical}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+nav.steps{position:sticky;top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+nav.steps .pg{height:10px;background:#E8F0F7;border-radius:99px;overflow:hidden;margin:2px 4px 10px}
+nav.steps .pg i{display:block;height:100%;background:var(--ok);width:0;transition:.3s}
+nav.steps .pgt{font-size:.8rem;color:var(--soft);margin:0 4px 6px}
+nav.steps button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:.9rem;padding:7px 8px;border-radius:8px;cursor:pointer;color:var(--ink)}
+nav.steps button:hover{background:#EEF4FA}
+nav.steps button.on{background:var(--blue);color:#fff}
+nav.steps button .d{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:700;background:#E8F0F7;color:var(--blue2)}
+nav.steps button.done .d{background:var(--ok);color:#fff}
+nav.steps button.on .d{background:#fff;color:var(--blue)}
+.slide-ed{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.slide-ed .tag{display:inline-block;background:#E8F0F7;color:var(--blue2);font-weight:700;font-size:.78rem;border-radius:99px;padding:3px 10px;letter-spacing:.04em}
+.slide-ed h2{margin:8px 0 4px;font-size:1.35rem}
+.slide-ed .q{color:var(--soft);margin:0 0 6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;align-items:start}
+.illu{background:#F6FAFD;border:1px dashed var(--line);border-radius:12px;padding:10px;text-align:center;font-size:.85rem;color:var(--soft)}
+.illu .em{font-size:3.4rem;line-height:1.2}
+details.hint{background:var(--amberbg);border-radius:10px;padding:8px 12px;margin:10px 0}
+details.hint summary{cursor:pointer;font-weight:700;color:var(--amber)}
+details.hint ul{margin:6px 0 2px;padding-left:20px}
+.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.checks label{display:flex;gap:8px;align-items:center;background:#F6FAFD;border:2px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;font-size:.92rem}
+.checks label:has(input:checked){border-color:var(--ok);background:var(--okbg)}
+.nav2{display:flex;justify-content:space-between;margin-top:16px;gap:8px}
+.btn{border:0;border-radius:99px;padding:10px 18px;font:600 .95rem var(--sans);cursor:pointer;background:var(--blue);color:#fff}
+.btn.ghost{background:#E8F0F7;color:var(--blue2)}.btn.ok{background:var(--ok)}.btn.amb{background:#f2a33a}
+.btn:disabled{opacity:.4;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-top:14px}
+.saved{font-size:.82rem;color:var(--ok);text-align:center;margin-top:6px;min-height:1.2em}
+/* éditeur de schéma */
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pal button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:.88rem;cursor:pointer}
+.pal button:hover{border-color:var(--blue)}
+.pal button.on{border-color:var(--red);background:#FDECEE;font-weight:700}
+.canvas{border:2px solid var(--line);border-radius:12px;background:#fff;touch-action:none;width:100%;display:block;user-select:none}
+.canvas .node{cursor:grab}.canvas .node.sel rect{stroke:var(--red);stroke-width:3}
+.mode{font-size:.88rem;color:var(--soft);margin:4px 0 0}
+/* diapos finales */
+.deck{display:none}
+.sl{aspect-ratio:16/9;background:#fff;border-radius:14px;overflow:hidden;position:relative;color:var(--ink);font-family:var(--sans);display:flex;flex-direction:column}
+.sl .hd{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;padding:3% 5%}
+.sl .hd h2{margin:0;font-size:clamp(18px,3.2vw,40px)}
+.sl .hd small{opacity:.85;font-size:clamp(10px,1.3vw,16px)}
+.sl .bd{flex:1;padding:3% 5%;display:flex;gap:4%;align-items:center;font-size:clamp(12px,1.9vw,24px);min-height:0}
+.sl .bd .tx{flex:1;white-space:pre-wrap}.sl .bd .tx b{color:var(--blue2)}
+.sl .bd .ic{font-size:clamp(50px,10vw,130px)}
+.sl .ft{font-size:clamp(9px,1.1vw,13px);color:var(--soft);padding:0 5% 2%}
+.sl.cover{justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff}
+.sl.cover h1{font-size:clamp(24px,5vw,60px);margin:0 6%}.sl.cover p{font-size:clamp(12px,2vw,26px);opacity:.92;margin:8px 6%}
+.sl svg{width:100%;height:100%}
+.empty{color:#9aa9b8;font-style:italic}
+#show{position:fixed;inset:0;background:#0b1622;z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column}
+#show .stage{width:min(96vw,calc(92vh*16/9))}
+#show .bar{color:#cfe0f0;margin-top:10px;display:flex;gap:12px;align-items:center;font-size:.95rem}
+#show .bar button{background:#22384f;color:#fff;border:0;border-radius:99px;padding:8px 14px;font:inherit;cursor:pointer}
+@media(max-width:820px){.layout{grid-template-columns:1fr}nav.steps{position:static}.team{grid-template-columns:1fr}.two{grid-template-columns:1fr}.checks{grid-template-columns:1fr 1fr}}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ body{background:#fff}.wrap>*:not(.deck),#show,a[style*="position:fixed"]{display:none!important}
+ .deck{display:block!important}.deck .sl{page-break-after:always;break-after:page;width:100%;border:1px solid #ddd;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sl .hd h2{font-size:30px}.sl .bd{font-size:19px}.sl.cover h1{font-size:46px}.sl .bd .ic{font-size:100px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <h1>🖥️ Séance 1 — Notre présentation sur le réseau</h1>
+ <p><b>Problématique :</b> Qu'est-ce qu'un réseau en informatique ? De quoi est-il composé ?</p>
+ <p>En équipe, cherchez dans les ressources, puis complétez chaque diapo : un peu de <b>texte</b> et un <b>schéma</b>. À la fin, vous présentez votre travail à la classe.</p>
+</header>
+
+<div class="box">
+ <h2>📚 Nos ressources</h2>
+ <div class="res">
+  <a href="https://www.youtube.com/watch?v=5AVY6E-7yCc" target="_blank" rel="noopener">🎬 Vidéo : comment fonctionne un réseau ?</a>
+  <a href="https://drive.google.com/file/d/17KqUfcYGTo-Ei2eVkMxmHf-gkCZZngOi/view" target="_blank" rel="noopener">📄 Fiche : le réseau du collège PMF</a>
+  <a href="https://drive.google.com/file/d/1HDxzIBKXCkkpQneLWQG7dD7jxIkJaGHz/view" target="_blank" rel="noopener">📄 Fiche : le matériel du réseau</a>
+  <a href="https://drive.google.com/file/d/1HJK2HhUX1tldN4ToZpJ3ASyz3G3s1_6-/view" target="_blank" rel="noopener">📄 Fiche de la séance 1</a>
+ </div>
+ <p style="margin:10px 0 0;font-size:.9rem;color:var(--soft)">💡 Le réseau du collège est aussi dans le logiciel <b>Filius</b> : observez les éléments et les câbles.</p>
+</div>
+
+<div class="box">
+ <h2>👥 Notre équipe</h2>
+ <div class="team">
+  <div><label class="f" for="team">Nom de l'équipe</label><input type="text" id="team" data-k="team" placeholder="Ex. : Les Câblés"></div>
+  <div><label class="f" for="members">Prénoms des membres</label><input type="text" id="members" data-k="members" placeholder="Ex. : Lina, Adam, Sami"></div>
+  <div><label class="f" for="cls">Classe</label><input type="text" id="cls" data-k="cls" placeholder="5e…"></div>
+ </div>
+</div>
+
+<div class="layout">
+ <nav class="steps" id="steps"><div class="pgt" id="pgt"></div><div class="pg"><i id="pg"></i></div></nav>
+ <div>
+  <div class="slide-ed" id="ed"></div>
+  <div class="tools">
+   <button class="btn ok" id="bShow">▶ Présenter nos diapos</button>
+   <button class="btn ghost" id="bPrint">🖨️ Imprimer / PDF</button>
+   <button class="btn ghost" id="bSave">💾 Enregistrer un fichier</button>
+   <button class="btn ghost" id="bLoad">📂 Ouvrir un fichier</button>
+   <input type="file" id="fLoad" accept=".json,application/json" hidden>
+  </div>
+  <div class="saved" id="saved"></div>
+ </div>
+</div>
+<div class="deck" id="deck"></div>
+</div>
+
+<div id="show"><div class="stage" id="stage"></div><div class="bar"><button id="sPrev">◀</button><span id="sNum"></span><button id="sNext">▶</button><button id="sClose">✕ Fermer</button></div></div>
+
+<a href="../index.html#seq2-0" style="position:fixed;bottom:16px;left:16px;z-index:999;background:#0f5c4d;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Retour à la séance</a>
+
+<script>
+const ELEMS=[
+ {id:"station",ic:"🖥️",t:"La station de travail (le terminal)",q:"À quoi sert une station de travail ? Qui l'utilise ?",
+  h:["Qu'est-ce que les élèves et les professeurs utilisent pour travailler ?","Que faut-il faire avant de l'utiliser au collège ?","Où sont enregistrés tes fichiers : sur l'ordinateur ou ailleurs ?"]},
+ {id:"carte",ic:"🔌",t:"La carte réseau",q:"À quoi sert la carte réseau ? Où se trouve-t-elle ?",
+  h:["Comment un ordinateur peut-il se brancher au réseau ?","Où branche-t-on le câble réseau sur l'ordinateur ?","Chaque carte réseau a une adresse : à quoi peut-elle servir ?"]},
+ {id:"liaison",ic:"🔗",t:"Les liaisons : câble et WiFi",q:"Comment les appareils sont-ils reliés entre eux ?",
+  h:["Comment s'appelle le câble réseau ?","Quelle liaison n'a pas besoin de câble ?","Où passent les câbles dans le collège ?"]},
+ {id:"switch",ic:"🔀",t:"Le commutateur (switch)",q:"À quoi sert un commutateur ? À quoi ressemble-t-il ?",
+  h:["À quel objet de la maison la fiche le compare-t-elle ?","Combien d'appareils peut-on y brancher ?","Où repart le câble qui sort du commutateur ?"]},
+ {id:"serveur",ic:"🗄️",t:"Le serveur",q:"Quel est le rôle du serveur dans le réseau du collège ?",
+  h:["Où vont les demandes quand tu t'identifies ?","Où sont rangés les espaces personnels et partagés ?","Pourquoi retrouves-tu ton travail sur n'importe quel ordinateur ?"]},
+ {id:"routeur",ic:"🌐",t:"Le routeur et Internet",q:"À quoi sert le routeur ? Le réseau du collège peut-il marcher sans Internet ?",
+  h:["Qu'est-ce qui relie le réseau du collège à Internet ?","Que veut dire réseau local (LAN) ?","Que veut dire réseau étendu (WAN) ?"]}
+];
+const SLIDES=[
+ {k:"titre",tag:"DIAPO 1",t:"La page de titre"},
+ {k:"def",tag:"DIAPO 2",t:"Qu'est-ce qu'un réseau informatique ?"},
+ {k:"compo",tag:"DIAPO 3",t:"De quoi est composé un réseau ?"},
+ ...ELEMS.map((e,i)=>({k:"el",e,tag:"DIAPO "+(i+4),t:e.t})),
+ {k:"schema",tag:"DIAPO 10",t:"Le schéma de notre réseau"},
+ {k:"bilan",tag:"DIAPO 11",t:"Notre conclusion"}
+];
+const PAL=[["station","🖥️","Station"],["portable","💻","Portable"],["switch","🔀","Commutateur"],["serveur","🗄️","Serveur"],["routeur","🌐","Routeur"],["imprimante","🖨️","Imprimante"],["wifi","📶","Borne WiFi"],["internet","☁️","Internet"]];
+const KEY="techno5e-presentation-reseau";
+let D={};try{D=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+D.nodes=D.nodes||[];D.links=D.links||[];D.checks=D.checks||{};
+let cur=0;
+const $=s=>document.querySelector(s),esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D));$("#saved").textContent="✓ Enregistré automatiquement sur cet ordinateur"}catch(e){$("#saved").textContent="⚠️ Pense à cliquer sur « Enregistrer un fichier »"}progress()}
+function field(k,ph,rows){return rows?`<textarea data-k="${k}" placeholder="${esc(ph)}" rows="${rows}">${esc(D[k])}</textarea>`:`<input type="text" data-k="${k}" placeholder="${esc(ph)}" value="${esc(D[k])}">`}
+function hint(list){return `<details class="hint"><summary>💡 Besoin d'aide ? Questions pour vous guider</summary><ul>${list.map(x=>`<li>${x}</li>`).join("")}</ul></details>`}
+function done(i){const s=SLIDES[i];
+ if(s.k==="titre")return !!(D.title||D.team);
+ if(s.k==="def")return !!D.def;
+ if(s.k==="compo")return Object.values(D.checks).some(Boolean)||!!D.compo;
+ if(s.k==="el")return !!D["role_"+s.e.id];
+ if(s.k==="schema")return D.nodes.length>=3&&D.links.length>=2;
+ if(s.k==="bilan")return !!D.bilan}
+function progress(){const n=SLIDES.filter((s,i)=>done(i)).length;$("#pg").style.width=(100*n/SLIDES.length)+"%";$("#pgt").textContent=`Diapos complétées : ${n} / ${SLIDES.length}`;
+ document.querySelectorAll("#steps button").forEach((b,i)=>b.classList.toggle("done",done(i)))}
+function nav(){const st=$("#steps");st.querySelectorAll("button").forEach(b=>b.remove());
+ SLIDES.forEach((s,i)=>{const b=document.createElement("button");b.innerHTML=`<span class="d">${i+1}</span><span>${esc(s.k==="el"?s.e.ic+" "+s.t.replace(/^(La|Le|Les) /,"").replace(/ \(.*\)/,""):s.t)}</span>`;b.onclick=()=>go(i);st.appendChild(b)});
+ st.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===cur));progress()}
+function go(i){cur=i;render();nav();$("#ed").scrollIntoView({behavior:"smooth",block:"start"})}
+function render(){const s=SLIDES[cur];let h=`<span class="tag">${s.tag} / ${SLIDES.length}</span><h2>${esc(s.k==="el"?s.e.ic+" "+s.t:s.t)}</h2>`;
+ if(s.k==="titre")h+=`<p class="q">Le titre de votre présentation. Le nom de l'équipe et les prénoms s'ajoutent tout seuls.</p><label class="f">Titre</label>${field("title","Ex. : Le réseau informatique du collège")}<label class="f">Une phrase pour donner envie (facultatif)</label>${field("subtitle","Ex. : Comment les ordinateurs du collège communiquent-ils ?")}`;
+ if(s.k==="def")h+=`<p class="q">Expliquez avec vos mots ce qu'est un réseau informatique et à quoi il sert.</p>${field("def","Un réseau informatique, c'est…",5)}${hint(["Les appareils sont-ils seuls ou reliés entre eux ?","Qu'est-ce qu'ils partagent ? (fichiers, imprimante, Internet…)","Donnez un exemple de réseau que vous utilisez."])}`;
+ if(s.k==="compo")h+=`<p class="q">Cochez les éléments que vous avez trouvés dans les ressources ou dans Filius.</p><div class="checks">${[...ELEMS.map(e=>[e.id,e.ic,e.t.replace(/^(La|Le|Les) /,"").replace(/ \(.*\)| : .*/,"")]),["imprimante","🖨️","imprimante réseau"],["wifi","📶","borne WiFi"]].map(([id,ic,t])=>`<label><input type="checkbox" data-c="${id}" ${D.checks[id]?"checked":""}> ${ic} ${esc(t)}</label>`).join("")}</div><label class="f">Autre chose à ajouter ?</label>${field("compo","Ex. : on trouve aussi des tablettes…",3)}`;
+ if(s.k==="el"){const e=s.e;h+=`<div class="two"><div><p class="q">${e.q}</p><label class="f">🎯 Son rôle (à quoi ça sert ?)</label>${field("role_"+e.id,"Il sert à…",4)}<label class="f">📍 Où le trouve-t-on au collège ? (facultatif)</label>${field("ou_"+e.id,"Ex. : dans la salle de techno…")}${hint(e.h)}</div><div class="illu"><div class="em">${e.ic}</div>Ce dessin sera sur votre diapo.</div></div>`}
+ if(s.k==="schema")h+=`<p class="q">Dessinez le réseau : ajoutez les éléments, puis reliez-les avec des câbles ou du WiFi.</p>
+  <div class="pal" id="pal">${PAL.map(p=>`<button data-add="${p[0]}">${p[1]} ${p[2]}</button>`).join("")}</div>
+  <div class="pal"><button data-m="move">✋ Déplacer</button><button data-m="cable">➖ Relier (câble)</button><button data-m="wifi">┄ Relier (WiFi)</button><button data-m="del">🗑️ Effacer</button><button id="clr">♻️ Tout effacer</button></div>
+  <p class="mode" id="mode"></p><svg class="canvas" id="cv" viewBox="0 0 800 420"></svg>
+  ${hint(["Commencez par le serveur au milieu.","Les stations sont branchées sur un commutateur.","Le commutateur est relié au serveur.","Le routeur relie le réseau à Internet."])}`;
+ if(s.k==="bilan")h+=`<p class="q">Répondez à la problématique en 2 ou 3 phrases : qu'est-ce qu'un réseau et de quoi est-il composé ?</p>${field("bilan","Pour conclure, un réseau informatique…",5)}`;
+ h+=`<div class="nav2"><button class="btn ghost" id="pv" ${cur?"":"disabled"}>◀ Diapo précédente</button><button class="btn" id="nx">${cur<SLIDES.length-1?"Diapo suivante ▶":"▶ Présenter"}</button></div>`;
+ $("#ed").innerHTML=h;
+ $("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>cur<SLIDES.length-1?go(cur+1):show();
+ $("#ed").querySelectorAll("[data-c]").forEach(c=>c.onchange=()=>{D.checks[c.dataset.c]=c.checked;save()});
+ if(s.k==="schema")editor()}
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){D[k]=e.target.value;save()}});
+["team","members","cls"].forEach(k=>$("#"+k).value=D[k]||"");
+
+/* ---------- schéma ---------- */
+let mode="move",sel=null,drag=null;
+function drawSchema(svg,interactive){
+ const ns="http://www.w3.org/2000/svg";svg.innerHTML="";const by={};D.nodes.forEach(n=>by[n.id]=n);
+ D.links.forEach((l,i)=>{const a=by[l.a],b=by[l.b];if(!a||!b)return;const ln=document.createElementNS(ns,"line");
+  Object.entries({x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:l.w?"#0B6BB8":"#D7263D","stroke-width":5,"stroke-dasharray":l.w?"10 8":"","stroke-linecap":"round"}).forEach(([k,v])=>ln.setAttribute(k,v));
+  if(interactive){ln.style.cursor=mode==="del"?"pointer":"";ln.onclick=()=>{if(mode==="del"){D.links.splice(i,1);save();drawSchema(svg,true)}}}
+  svg.appendChild(ln)});
+ D.nodes.forEach(n=>{const p=PAL.find(x=>x[0]===n.t)||PAL[0];const g=document.createElementNS(ns,"g");g.setAttribute("class","node"+(sel===n.id?" sel":""));g.setAttribute("transform",`translate(${n.x},${n.y})`);
+  g.innerHTML=`<rect x="-46" y="-34" width="92" height="68" rx="12" fill="#fff" stroke="#9fb4c8" stroke-width="2"/><text y="4" text-anchor="middle" font-size="30">${p[1]}</text><text y="26" text-anchor="middle" font-size="12" font-family="Lexend,sans-serif" fill="#15314D">${esc(n.label||p[2])}</text>`;
+  if(interactive){g.onpointerdown=ev=>{ev.preventDefault();
+   if(mode==="del"){D.nodes=D.nodes.filter(x=>x.id!==n.id);D.links=D.links.filter(l=>l.a!==n.id&&l.b!==n.id);save();drawSchema(svg,true);return}
+   if(mode==="cable"||mode==="wifi"){if(sel&&sel!==n.id){if(!D.links.some(l=>(l.a===sel&&l.b===n.id)||(l.b===sel&&l.a===n.id)))D.links.push({a:sel,b:n.id,w:mode==="wifi"});sel=null;save()}else sel=n.id;drawSchema(svg,true);setMode(mode);return}
+   drag={n,pt:pt(svg,ev)};svg.setPointerCapture(ev.pointerId)};
+   g.ondblclick=()=>{const v=prompt("Nom de cet élément :",n.label||p[2]);if(v!==null){n.label=v.slice(0,18);save();drawSchema(svg,true)}}}
+  svg.appendChild(g)});
+ if(!D.nodes.length){const t=document.createElementNS(ns,"text");t.setAttribute("x",400);t.setAttribute("y",210);t.setAttribute("text-anchor","middle");t.setAttribute("fill","#9aa9b8");t.setAttribute("font-size","18");t.textContent=interactive?"Clique sur un élément au-dessus pour l'ajouter ici":"(schéma pas encore fait)";svg.appendChild(t)}}
+function pt(svg,ev){const r=svg.getBoundingClientRect();return{x:(ev.clientX-r.left)*800/r.width,y:(ev.clientY-r.top)*420/r.height}}
+function setMode(m){mode=m;document.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+ $("#mode").textContent={move:"✋ Fais glisser un élément pour le déplacer. Double-clic pour changer son nom.",cable:sel?"Maintenant, clique sur le 2e élément.":"Clique sur un élément, puis sur un autre pour les relier par un câble.",wifi:sel?"Maintenant, clique sur le 2e élément.":"Clique sur un élément, puis sur un autre pour une liaison WiFi.",del:"Clique sur un élément ou une liaison pour l'effacer."}[m]}
+function editor(){const svg=$("#cv");
+ document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const c=D.nodes.length;D.nodes.push({id:"n"+Date.now(),t:b.dataset.add,x:100+(c%5)*150,y:80+(Math.floor(c/5)%3)*120+(c%2)*30});save();drawSchema(svg,true)});
+ document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{sel=null;setMode(b.dataset.m);drawSchema(svg,true)});
+ $("#clr").onclick=()=>{if(confirm("Effacer tout le schéma ?")){D.nodes=[];D.links=[];save();drawSchema(svg,true)}};
+ svg.onpointermove=ev=>{if(!drag)return;const p=pt(svg,ev);drag.n.x=Math.max(46,Math.min(754,p.x));drag.n.y=Math.max(34,Math.min(386,p.y));drawSchema(svg,true)};
+ svg.onpointerup=()=>{if(drag){drag=null;save()}};
+ setMode(mode);drawSchema(svg,true)}
+
+/* ---------- diapos finales ---------- */
+function txt(v,ph){return v?esc(v):`<span class="empty">${ph}</span>`}
+function slidesHTML(){const ft=`<div class="ft">${esc(D.team||"Notre équipe")} — Technologie 5e</div>`;
+ const out=[`<div class="sl cover"><h1>${txt(D.title,"Le réseau informatique")}</h1><p>${esc(D.subtitle||"")}</p><p>👥 ${esc(D.team||"")}${D.members?" : "+esc(D.members):""}${D.cls?" — "+esc(D.cls):""}</p></div>`,
+ `<div class="sl"><div class="hd"><h2>Qu'est-ce qu'un réseau informatique ?</h2></div><div class="bd"><div class="tx">${txt(D.def,"(à compléter)")}</div><div class="ic">🖧</div></div>${ft}</div>`];
+ const all=[...ELEMS.map(e=>[e.id,e.ic,e.t]),["imprimante","🖨️","Imprimante réseau"],["wifi","📶","Borne WiFi"]].filter(x=>D.checks[x[0]]);
+ out.push(`<div class="sl"><div class="hd"><h2>De quoi est composé un réseau ?</h2></div><div class="bd"><div class="tx">${all.length?all.map(x=>x[1]+" "+esc(x[2])).join("\n"):'<span class="empty">(à compléter)</span>'}${D.compo?"\n\n"+esc(D.compo):""}</div></div>${ft}</div>`);
+ ELEMS.forEach(e=>out.push(`<div class="sl"><div class="hd"><h2>${e.ic} ${esc(e.t)}</h2></div><div class="bd"><div class="tx"><b>Son rôle :</b> ${txt(D["role_"+e.id],"(à compléter)")}${D["ou_"+e.id]?`\n\n<b>Au collège :</b> ${esc(D["ou_"+e.id])}`:""}</div><div class="ic">${e.ic}</div></div>${ft}</div>`));
+ out.push(`<div class="sl"><div class="hd"><h2>Le schéma de notre réseau</h2><small><span style="display:inline-block;width:26px;border-top:4px solid #ff8a99;vertical-align:middle"></span> câble &nbsp;&nbsp; <span style="display:inline-block;width:26px;border-top:4px dashed #bfe0ff;vertical-align:middle"></span> WiFi</small></div><div class="bd" style="padding:1% 3%"><svg class="sch" viewBox="0 0 800 420"></svg></div>${ft}</div>`);
+ out.push(`<div class="sl"><div class="hd"><h2>Notre conclusion</h2></div><div class="bd"><div class="tx">${txt(D.bilan,"(à compléter)")}</div><div class="ic">✅</div></div>${ft}</div>`);
+ return out}
+function fillSchemas(root){root.querySelectorAll("svg.sch").forEach(s=>drawSchema(s,false))}
+let si=0,deckArr=[];
+function show(){deckArr=slidesHTML();si=0;$("#show").style.display="flex";paint();try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}}
+function paint(){$("#stage").innerHTML=deckArr[si];fillSchemas($("#stage"));$("#sNum").textContent=`${si+1} / ${deckArr.length}`}
+function closeShow(){$("#show").style.display="none";try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}
+$("#bShow").onclick=show;$("#sPrev").onclick=()=>{if(si>0){si--;paint()}};$("#sNext").onclick=()=>{if(si<deckArr.length-1){si++;paint()}};$("#sClose").onclick=closeShow;
+document.addEventListener("keydown",e=>{if($("#show").style.display!=="flex")return;if(["ArrowRight"," ","PageDown"].includes(e.key)){e.preventDefault();$("#sNext").click()}if(["ArrowLeft","PageUp"].includes(e.key))$("#sPrev").click();if(e.key==="Escape")closeShow()});
+$("#stage").onclick=()=>$("#sNext").click();
+$("#bPrint").onclick=()=>{$("#deck").innerHTML=slidesHTML().join("");fillSchemas($("#deck"));setTimeout(()=>print(),200)};
+$("#bSave").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));a.download="presentation-reseau-"+(D.team||"equipe").replace(/[^\w-]+/g,"_")+".json";a.click();$("#saved").textContent="✓ Fichier enregistré dans Téléchargements. Garde-le pour la prochaine fois !"};
+$("#bLoad").onclick=()=>$("#fLoad").click();
+$("#fLoad").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{D=JSON.parse(t);D.nodes=D.nodes||[];D.links=D.links||[];D.checks=D.checks||{};["team","members","cls"].forEach(k=>$("#"+k).value=D[k]||"");save();go(0)}catch(err){alert("Ce fichier ne peut pas être ouvert.")}})};
+render();nav();
+</script>
+<script id="ouvre-ancre">(function(){function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;
+for(var n=el;n&&n!==document.body;n=n.parentElement){if(!n.id)continue;var t=document.querySelector('[aria-controls="'+n.id+'"],[data-pane="'+n.id+'"],[data-tab="'+n.id+'"],[data-target="#'+n.id+'"],[data-target="'+n.id+'"]');if(t&&t!==el)t.click();}
+setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"});el.style.transition="box-shadow .4s";el.style.boxShadow="0 0 0 4px #f2a33a";setTimeout(function(){el.style.boxShadow=""},2500)},150)}
+window.addEventListener("load",function(){setTimeout(go,250)});window.addEventListener("hashchange",go)})();</script>
+</body>
+</html>
