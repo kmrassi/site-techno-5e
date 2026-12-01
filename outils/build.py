@@ -89,6 +89,7 @@ def quiz(h, titre, sous="Quiz autocorrigé : je vois tout de suite si j'ai juste
 HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(HERE, "pages_seq1.py"), encoding="utf-8").read())   # -> P
 exec(open(os.path.join(HERE, "pages_seq2.py"), encoding="utf-8").read())
+exec(open(os.path.join(HERE, "pages_seq3.py"), encoding="utf-8").read())
 
 def pg(rel, sous, typ="DOC"):
     """Page HTML issue d'un PDF (ou page de consignes)."""
@@ -254,43 +255,53 @@ s3 = {"id": "seq3", "n": "3", "t": "Modélisation 3D : support de sac à dos",
             "Choisir un matériau et une épaisseur adaptés",
             "Exporter sa pièce pour l'imprimer en 3D (fichier STL)"],
       "seances": []}
-s3["seances"].append({"t": "Séances 0, 1 et 2 — Les procédés de fabrication",
-    "note": [D[19]["blocks"][1]["t"], D[19]["blocks"][2]["t"]], "items": [
-    doc(drives(19)[0], "Les procédés de fabrication", "Corrigé (PDF)", "CORRIGE"),
+s3["seances"].append({"t": "Séances 0, 1 et 2 — Les procédés de fabrication", "items": [
+    pg("seq3/c0_Consignes_Seances0_1_2.html", "Je commence ici : les étapes des séances dans l'ordre", "CONSIGNES"),
+    pg("seq3/d01_Associer_un_procede_a_une_forme.html", "Usinage, découpage, formage — avec le corrigé", "DOC"),
+    pg("seq3/d02_Mise_en_forme_des_materiaux.html", "Tous les procédés et leurs matériaux", "SYNTHESE"),
 ]})
 s3["seances"].append({"t": "Initiation à Onshape", "img": imgs(21),
-    "note": ["Crée ton compte Onshape avec ton adresse mail ert."],
     "links": [["🧊 Aller sur Onshape (créer mon compte)", "https://www.onshape.com/fr/"]], "items": [
-    doc(drives(21)[0], "Cours : la modélisation 3D avec Onshape", "Cours (PDF)", "DOC"),
+    pg("seq3/c1_Consignes_Initiation_Onshape.html", "Je commence ici : créer mon compte et découvrir Onshape", "CONSIGNES"),
     doc(drives(22)[0], "Tuto vidéo Onshape", "Vidéo", "VIDEO"),
+    pg("seq3/d03_Cours_Modelisation_3D_Onshape.html", "Le cours complet (28 pages) avec sommaire", "DOC"),
     doc(drives(23)[0], "Simulation : la force et les matériaux", "Vidéo", "VIDEO"),
-    doc(drives(24)[0], "Tutoriel : modifier l'épaisseur", "Tutoriel (PDF)", "TUTO"),
-    doc(drives(24)[1], "Tutoriel : changer le matériau", "Tutoriel (PDF)", "TUTO"),
-    doc(drives(24)[2], "Tutoriel : exporter en STL", "Tutoriel (PDF)", "TUTO"),
+    pg("seq3/d04_Tuto_Onshape_modifier_epaisseur.html", "8 étapes en images", "TUTO"),
+    pg("seq3/d05_Tuto_Onshape_modifier_materiau.html", "7 étapes en images", "TUTO"),
+    pg("seq3/d06_Tuto_Onshape_exporter_STL.html", "6 étapes en images", "TUTO"),
 ]})
-s3["seances"].append({"t": "Séance 3 — Le test de flexion",
-    "note": [D[25]["blocks"][2]["t"]], "items": [
-    doc(drives(25)[0], "Déroulement de la séance 3", "Document (PDF)", "DOC"),
-    doc(drives(25)[1], "Document élève — séance 3", "Fiche d'activité (PDF)", "DOC"),
+s3["seances"].append({"t": "Séance 3 — Le test de flexion", "items": [
+    pg("seq3/c3_Consignes_Seance3.html", "Je commence ici : les étapes de la séance dans l'ordre", "CONSIGNES"),
+    pg("seq3/d07_Seance3_Doc_eleve_Simulation.html", "Matériau, épaisseur, export STL — questions à compléter", "ACTIVITE"),
     doc(drives(27)[0], "Le plugin de simulation sur Onshape", "Vidéo", "VIDEO"),
-    doc(drives(26)[0], "Synthèse de la séance 3", "Synthèse (PDF)", "SYNTHESE"),
+    pg("seq3/d08_Synthese_Seance3_Simulation.html", "Essai réel ou simulation", "SYNTHESE"),
 ]})
-s3["seances"].append({"t": "Séance 4",
-    "note": [D[28]["blocks"][2]["t"]], "items": [
-    doc(drives(28)[0], "Déroulement de la séance", "Document (PDF)", "DOC"),
-    doc(drives(28)[1], "Document élève", "Fiche d'activité (PDF)", "DOC"),
-    doc(drives(29)[0], "Synthèse de la séance 4", "Synthèse (PDF)", "SYNTHESE"),
-    doc(drives(29)[1], "La mise en forme des matériaux", "Synthèse (PDF)", "SYNTHESE"),
+s3["seances"].append({"t": "Séance 4 — Pourquoi le support fléchit-il ?", "items": [
+    pg("seq3/c4_Consignes_Seance4.html", "Je commence ici : les étapes de la séance dans l'ordre", "CONSIGNES"),
+    pg("seq3/d09_Presentation_de_la_sequence.html", "Le problème et les 3 questions de la séquence", "DOC"),
+    pg("seq3/d10_Seance4_Doc_eleve_Pourquoi_le_support_flechit.html", "Protocole, tableau de mesures et cahier des charges", "ACTIVITE"),
+    pg("seq3/d11_Synthese_Seance4_Cahier_des_charges.html", "Cahier des charges, contraintes, exigences, ergonomie", "SYNTHESE"),
 ]})
-s3["seances"].append({"t": "Séance 5",
-    "note": [D[30]["blocks"][2]["t"]], "items": [
-    doc(drives(30)[0], "Déroulement de la séance", "Document (PDF)", "DOC"),
-    doc(drives(30)[1], "Document élève", "Fiche d'activité (PDF)", "DOC"),
-    doc(drives(31)[0], "Synthèse de la séance 5", "Synthèse (PDF)", "SYNTHESE"),
+s3["seances"].append({"t": "Séance 5 — Que se passe-t-il quand on force sur une pièce ?", "items": [
+    pg("seq3/c5_Consignes_Seance5.html", "Je commence ici : les étapes de la séance dans l'ordre", "CONSIGNES"),
+    pg("seq3/d12_Seance5_Doc_eleve_Sollicitation_mecanique.html", "4 cas à tester + l'effort trop fort", "ACTIVITE"),
+    pg("seq3/d13_Synthese_Seance5_Flexion_torsion.html", "Tenue mécanique, flexion, torsion", "SYNTHESE"),
 ]})
 s3["seances"].append({"t": "✅ Correction de la séquence", "items": [
-    doc(drives(32)[0], "Correction : le support de sac", "Corrigé (PDF)", "CORRIGE"),
+    pg("seq3/d14_Correction_de_la_sequence.html", "Les réponses des 3 documents élèves", "CORRIGE"),
 ]})
+ARCH.append({"t": "Séquence 3 — Modélisation 3D : support de sac à dos", "seances": [
+    {"t": "Séances 0, 1 et 2", "items": [doc(drives(19)[0], "Les procédés de fabrication", "Corrigé (PDF)", "CORRIGE")]},
+    {"t": "Initiation à Onshape", "items": [doc(drives(21)[0], "Cours : la modélisation 3D avec Onshape", "PDF", "DOC"),
+        doc(drives(24)[0], "Tutoriel : modifier l'épaisseur", "PDF", "TUTO"), doc(drives(24)[1], "Tutoriel : changer le matériau", "PDF", "TUTO"),
+        doc(drives(24)[2], "Tutoriel : exporter en STL", "PDF", "TUTO")]},
+    {"t": "Séance 3", "items": [doc(drives(25)[0], "Déroulement de la séance 3", "PDF", "DOC"), doc(drives(25)[1], "Document élève — séance 3", "PDF", "DOC"),
+        doc(drives(26)[0], "Synthèse de la séance 3", "PDF", "SYNTHESE")]},
+    {"t": "Séance 4", "items": [doc(drives(28)[0], "Déroulement de la séance", "PDF", "DOC"), doc(drives(28)[1], "Document élève", "PDF", "DOC"),
+        doc(drives(29)[0], "Synthèse de la séance 4", "PDF", "SYNTHESE"), doc(drives(29)[1], "La mise en forme des matériaux", "PDF", "SYNTHESE")]},
+    {"t": "Séance 5", "items": [doc(drives(30)[0], "Déroulement de la séance", "PDF", "DOC"), doc(drives(30)[1], "Document élève", "PDF", "DOC"),
+        doc(drives(31)[0], "Synthèse de la séance 5", "PDF", "SYNTHESE")]},
+    {"t": "Correction", "items": [doc(drives(32)[0], "Correction : le support de sac", "PDF", "CORRIGE")]}]})
 S.append(s3)
 
 # ===== Séquence 4 =====
