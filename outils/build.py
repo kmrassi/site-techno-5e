@@ -88,6 +88,7 @@ def quiz(h, titre, sous="Quiz autocorrigé : je vois tout de suite si j'ai juste
 # ---------- contenu ----------
 HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(HERE, "pages_seq1.py"), encoding="utf-8").read())   # -> P
+exec(open(os.path.join(HERE, "pages_seq2.py"), encoding="utf-8").read())
 
 def pg(rel, sous, typ="DOC"):
     """Page HTML issue d'un PDF (ou page de consignes)."""
@@ -201,38 +202,48 @@ s2 = {"id": "seq2", "n": "2", "t": "Le réseau informatique",
       "seances": []}
 p = drives(14)
 s2["seances"].append({"t": "Séance 1 — Découvrir le réseau", "img": imgs(14), "items": [
+    pg("seq2/c1_Consignes_Seance1.html", "Je commence ici : les étapes de la séance dans l'ordre", "CONSIGNES"),
+    pg("seq2/d01_Seance1_Decouvrir_le_reseau.html", "Situation, problème, enquête en équipe et bilan", "ACTIVITE"),
+    {"k": "VIDEO", "t": "Vidéo : comment fonctionne un réseau ?", "s": "Vidéo YouTube", "yt": "5AVY6E-7yCc"},
+    pg("seq2/d02_Le_reseau_du_college_LAN.html", "Station, serveur, switch, routeur… le rôle de chaque élément", "DOC"),
     # page écrite à la main (dans le dépôt, pas dans l'export du Google Site)
     {"k": "ACTIVITE", "t": "Notre présentation d'équipe — à compléter", "s": "Investigations : on répond aux problématiques avec du texte et un schéma, puis on présente", "h": "seq2/00_Seance1_Presentation_reseau.html"},
-    doc(p[0], "Fiche de la séance 1", "Document (PDF)", "DOC"),
-    doc(p[1], "Le réseau du collège PMF", "Fiche (PDF)", "DOC"),
-    {"k": "VIDEO", "t": "Vidéo : comment fonctionne un réseau ?", "s": "Vidéo YouTube", "yt": "5AVY6E-7yCc"},
 ]})
+B1 = [doc(p[0], "Fiche de la séance 1", "PDF", "DOC"), doc(p[1], "Le réseau du collège PMF", "PDF", "DOC")]
 p = drives(15)
 s2["seances"].append({"t": "Séance 2 — Le réseau du collège", "img": imgs(15),
     "note": ["Le logiciel Filius sert à simuler un réseau. Tu peux l'installer à la maison avec le lien ci-dessous."],
     "links": [["💾 Télécharger Filius (site officiel)", "https://freischlad.name/Herunterladen"]], "items": [
+    pg("seq2/c2_Consignes_Seance2.html", "Je commence ici : les étapes de la séance dans l'ordre", "CONSIGNES"),
+    pg("seq2/d03_Seance2_Cabler_et_depanner.html", "Problème 1 : câbler · Problème 2 : dépanner", "ACTIVITE"),
+    pg("seq2/d04_Materiel_du_reseau_local.html", "Le matériel dans Filius et le test ping", "DOC"),
+    pg("seq2/d05_Masque_et_adresse_IP.html", "L'adresse IP, le masque et les sous-réseaux", "DOC"),
     act("seq2/01_Seance2_Reseau_informatique_du_college.html", code(15), "Le réseau informatique du collège", "Activité interactive de la séance 2"),
     quiz("seq2/01_Seance2_Reseau_informatique_du_college.html#p-qcm", "QCM — Le réseau du collège"),
-    doc(p[0], "Fiche de la séance 2", "Document (PDF)", "DOC"),
-    doc(p[1], "Le masque et l'adresse IP", "Fiche (PDF)", "DOC"),
-    doc(p[2], "Le matériel du réseau", "Fiche (PDF)", "DOC"),
 ]})
+B2 = [doc(p[0], "Fiche de la séance 2", "PDF", "DOC"), doc(p[1], "Le masque et l'adresse IP", "PDF", "DOC"), doc(p[2], "Le matériel du réseau", "PDF", "DOC")]
 p = drives(16)
 s2["seances"].append({"t": "Séance 3 — Ajouter un ordinateur au réseau", "items": [
+    pg("seq2/c3_Consignes_Seance3.html", "Je commence ici : les étapes de la séance dans l'ordre", "CONSIGNES"),
+    pg("seq2/d06_Seance3_Ajouter_une_station.html", "Ajouter, câbler, adresser et tester une station", "ACTIVITE"),
+    doc(p[2], "Fichier Filius du réseau", "Fichier .fls à ouvrir avec Filius", "FICHIER"),
     act("seq2/02_Seance3_Ajouter_station_adresser_reseau.html", code(16), "Ajouter une station et donner les adresses", "Activité interactive de la séance 3"),
+    pg("seq2/d07_Exercices_masque_et_adressage.html", "Plan d'adressage, masque, binaire — avec correction", "DOC"),
     quiz("seq2/02_Seance3_Ajouter_station_adresser_reseau.html#ex1", "Entraînement — Le plan d'adressage", "Exercices autocorrigés avec score"),
     quiz("seq2/02_Seance3_Ajouter_station_adresser_reseau.html#ex3", "Défi — Le binaire", "Exercices autocorrigés avec score"),
-    doc(p[0], "Fiche de la séance 3", "Document (PDF)", "DOC"),
-    doc(p[1], "Entraînement : masque et adresse IP", "Exercices (PDF)", "DOC"),
-    doc(p[2], "Fichier Filius du réseau", "Fichier .fls à ouvrir avec Filius", "FICHIER"),
 ]})
+B3 = [doc(p[0], "Fiche de la séance 3", "PDF", "DOC"), doc(p[1], "Entraînement : masque et adresse IP", "PDF", "DOC")]
 p = drives(17)
 s2["seances"].append({"t": "🧠 Synthèse de la séquence", "items": [
+    pg("seq2/d08_Synthese_Architecture_reseau_Internet.html", "Ce que je dois retenir", "SYNTHESE"),
+    pg("seq2/d09_Synthese_Adressage_IP.html", "Ce que je dois retenir", "SYNTHESE"),
     act("seq2/03_Synthese_Reseaux_informatiques.html", code(17), "Synthèse — Les réseaux informatiques", "Je retiens l'essentiel de la séquence", "SYNTHESE"),
     quiz("seq2/03_Synthese_Reseaux_informatiques.html#quiz", "Quiz final — Les réseaux informatiques"),
-    doc(p[0], "L'architecture d'un réseau et d'Internet", "Synthèse (PDF)", "SYNTHESE"),
-    doc(p[1], "L'adressage IP", "Synthèse (PDF)", "SYNTHESE"),
 ]})
+BS = [doc(p[0], "L'architecture d'un réseau et d'Internet", "PDF", "SYNTHESE"), doc(p[1], "L'adressage IP", "PDF", "SYNTHESE")]
+ARCH.append({"t": "Séquence 2 — Le réseau informatique", "seances": [
+    {"t": "Séance 1", "items": B1}, {"t": "Séance 2", "items": B2},
+    {"t": "Séance 3", "items": B3}, {"t": "Synthèses", "items": BS}]})
 S.append(s2)
 
 # ===== Séquence 3 =====

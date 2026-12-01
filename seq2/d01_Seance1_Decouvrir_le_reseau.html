@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 1 — Découvrir le réseau</title>
+</head>
+<body>
+<style>
+:root{--vert:#0f5c4d;--vert2:#1a8a72;--clair:#e8f5f1;--fond:#f4f7f6;--txt:#1d2a28;--gris:#5f6f6a;--ligne:#dbe6e2;--accent:#f2a33a;--jaune:#fff8ec;--bleu:#1f4f8f;--bleub:#e2ecfa;--rouge:#b42318;--rougeb:#fde7e4}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:860px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--vert),var(--vert2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.15rem;color:var(--vert)}
+.card h3{margin:14px 0 6px;font-size:1.02rem;color:var(--bleu)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--clair);border-left:5px solid var(--vert2);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.steps{list-style:none;padding:0!important;margin:0;counter-reset:st}
+.steps>li{position:relative;padding:12px 14px 12px 58px;margin:0 0 10px!important;background:#fff;border:1px solid var(--ligne);border-radius:12px}
+.steps>li::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:11px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps>li b.t{display:block;font-size:1.03rem;margin-bottom:2px}
+.go{display:inline-block;margin-top:6px;background:var(--vert);color:#fff!important;text-decoration:none;border-radius:99px;padding:5px 14px;font-weight:700;font-size:.9rem}
+.go.alt{background:var(--bleu)}
+.go:hover{filter:brightness(1.1)}
+figure{margin:12px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--ligne);border-radius:10px;background:#fff}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--vert)}
+input.r{border:0;border-bottom:2px dotted var(--vert2);background:#f7fbfa;font:inherit;padding:2px 6px;min-width:120px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfdfc}
+details.corr{margin-top:10px;border:1px dashed var(--vert2);border-radius:10px;padding:8px 12px;background:#fbfdfc}
+details.corr summary{cursor:pointer;font-weight:700;color:var(--vert)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.bank span{background:var(--bleub);color:var(--bleu);border-radius:99px;padding:2px 10px;font-weight:600;font-size:.9rem}
+.rendu{background:var(--bleub);border-left:5px solid var(--bleu);border-radius:10px;padding:10px 14px;margin:10px 0}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.go,details.corr{display:none!important}body{background:#fff;font-size:13px}.card,.steps>li{break-inside:avoid}a[style*="position:fixed"]{display:none!important}}
+</style><div class="w"><div class="top"><div class="k">Séquence 2 · Séance 1 · Fiche d'activité</div><h1>🖥️ Fonctionnement d'un réseau local (LAN)</h1><p>Séance 1 — Qu'est-ce qu'un réseau informatique ? De quoi est-il composé ?</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div><p>Prénom : <input class="r"> &nbsp; Nom : <input class="r"> &nbsp; Classe : <input class="r" style="min-width:70px;width:80px"></p><div class="card"><h2>📘 La séquence</h2><p>Dans cette séquence, je vais :</p><ol><li>découvrir les <b>éléments</b> qui composent un réseau informatique ;</li><li><b>câbler</b> le réseau du collège de façon virtuelle avec le logiciel <b>Filius</b> et tester qu'il fonctionne ;</li><li><b>ajouter une station</b> de travail : la tester, comprendre pourquoi elle ne marche pas, et la régler pour qu'elle communique avec le serveur.</li></ol></div><div class="card"><h2>1. La situation (5 min)</h2><p>Les technologies de communication évoluent vite et le matériel informatique devient vite dépassé. Le <b>collège vient de recevoir du nouveau matériel informatique</b>. Il faut l'installer et lui permettre de <b>communiquer sur le réseau</b>.</p><p>J'explique ce qu'il faut faire et je note mes questions (5 min) :</p><textarea></textarea></div><div class="card"><h2>2. Le problème à résoudre</h2><div class="info"><b>Qu'est-ce qu'un réseau en informatique ? De quoi est-il composé ?</b></div></div><div class="card"><h2>3. Ce que je sais déjà (5 min)</h2><p>J'écris ce que je connais d'un réseau informatique local :</p><textarea></textarea></div><div class="card"><h2>4. J'enquête avec mon équipe (50 min)</h2><p>Avec les ressources (réseau Filius, vidéo et document), mon équipe répond au problème en expliquant le <b>rôle de chaque élément</b> d'un réseau. Nous réalisons une <b>présentation</b> avec du texte et des schémas.</p><p><a class="go" href="d02_Le_reseau_du_college_LAN.html">🏫 Fiche : le réseau du collège</a> <a class="go alt" href="https://www.youtube.com/watch?v=5AVY6E-7yCc" target="_blank" rel="noopener">🎬 Vidéo 1</a> <a class="go alt" href="https://tube-sciences-technologies.apps.education.fr/w/48fb3b15-2d15-4e85-9177-174dd6d10d97" target="_blank" rel="noopener">🎬 Vidéo 2</a> <a class="go" href="00_Seance1_Presentation_reseau.html">🎯 Notre présentation</a></p></div><div class="card"><h2>5. Bilan (15 min)</h2><p>Quelques équipes présentent leur travail, puis on fait le bilan.</p><details class="corr"><summary>⭐ Le bilan (à lire après la mise en commun)</summary><div class="retenir">Un <b>réseau informatique</b> est un ensemble d'appareils électroniques <b>reliés entre eux</b> pour <b>partager des ressources et des informations</b>. Il peut être composé d'ordinateurs, de serveurs, de routeurs, de commutateurs (switch), d'imprimantes, de périphériques de stockage, de téléphones, de tablettes…</div></details></div><div class="card"><h2>🧭 Ce que je vais apprendre dans la séquence</h2><table><tr><th>Compétences</th><th>Connaissances</th></tr><tr><td>Identifier les composants d'un réseau local (terminaux, commutateurs, liaisons filaires et sans fil/WiFi) et son organisation.</td><td>Le rôle d'un terminal, d'une carte réseau, des liaisons, d'un commutateur, d'un routeur, d'un serveur.</td></tr><tr><td>Expliquer pourquoi il faut identifier les terminaux pour communiquer sur un réseau local.</td><td>Un réseau local, le réseau mondial (Internet) ; le rôle et la structure d'une adresse IP.</td></tr></table></div></div>
+<a href="../index.html#seq2-0" style="position:fixed;bottom:16px;left:16px;z-index:99999;background:#0f5c4d;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Retour à la séance</a>
+<script data-goatcounter="https://mrassi-techno5e.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script id="ouvre-ancre">(function(){function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;
+for(var n=el;n&&n!==document.body;n=n.parentElement){if(!n.id)continue;var t=document.querySelector('[aria-controls="'+n.id+'"],[data-pane="'+n.id+'"],[data-tab="'+n.id+'"],[data-target="#'+n.id+'"],[data-target="'+n.id+'"]');if(t&&t!==el)t.click();}
+setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"});el.style.transition="box-shadow .4s";el.style.boxShadow="0 0 0 4px #f2a33a";setTimeout(function(){el.style.boxShadow=""},2500)},150)}
+window.addEventListener("load",function(){setTimeout(go,250)});window.addEventListener("hashchange",go)})();</script>
+</body>
+</html>
