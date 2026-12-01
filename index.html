@@ -8,7 +8,10 @@
 :root{--vert:#0f5c4d;--vert2:#1a8a72;--clair:#e8f5f1;--fond:#f4f7f6;--txt:#1d2a28;--gris:#66746f;--ligne:#dbe6e2;--accent:#f2a33a;
  --ACTIVITE:#1f4f8f;--ACTIVITEb:#e2ecfa;--JEU:#7c3aed;--JEUb:#efe7fd;--DOC:#475569;--DOCb:#e8edf3;--VIDEO:#b42318;--VIDEOb:#fde7e4;
  --TUTO:#a65411;--TUTOb:#fdeedd;--SYNTHESE:#5f2f9a;--SYNTHESEb:#efe6fa;--CORRIGE:#1f7a3d;--CORRIGEb:#e5f5ea;--EVAL:#9d174d;--EVALb:#fce7f3;
- --LOGICIEL:#334155;--LOGICIELb:#e2e8f0;--FICHIER:#0e7490;--FICHIERb:#dff3f7;--QUIZ:#c2410c;--QUIZb:#ffedd5}
+ --LOGICIEL:#334155;--LOGICIELb:#e2e8f0;--FICHIER:#0e7490;--FICHIERb:#dff3f7;--QUIZ:#c2410c;--QUIZb:#ffedd5;--CONSIGNES:#b45309;--CONSIGNESb:#fef3c7}
+.card.cons{background:#fff8ec;border:2px solid #f2a33a;border-left-width:8px;box-shadow:0 3px 10px rgba(242,163,58,.18)}
+.card.cons b{font-size:1.06rem}
+.archnote{background:#fff;border:1px solid var(--ligne);border-left:5px solid var(--gris);border-radius:12px;padding:12px 16px;margin:0 0 16px}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.5}
 a{color:inherit}
@@ -150,7 +153,8 @@ const T={
  SYNTHESE:{l:"SYNTHÈSE",i:"🧠",d:"Je retiens l'essentiel"},
  EVAL:{l:"ÉVALUATION",i:"📝",d:"Je montre ce que je sais"},
  CORRIGE:{l:"CORRECTION",i:"✅",d:"Je vérifie mon travail"},
- QUIZ:{l:"QUIZ",i:"🧩",d:"Je me teste, la correction est automatique"}
+ QUIZ:{l:"QUIZ",i:"🧩",d:"Je me teste, la correction est automatique"},
+ CONSIGNES:{l:"CONSIGNES",i:"📋",d:"Je commence ici : ce que je dois faire"}
 };
 
 /* ===== Séquences ===== */
@@ -171,24 +175,22 @@ const S=[
 "t": "Séance 1 — Où sont les données numériques ?",
 "items": [
 {
+"k": "CONSIGNES",
+"t": "Consignes — Séance 1",
+"s": "Je commence ici : les étapes de la séance dans l'ordre",
+"h": "seq1/c1_Consignes_Seance1.html"
+},
+{
+"k": "DOC",
+"t": "Qu'est-ce qu'un fichier ?",
+"s": "Situation de départ : le message d'erreur du Digipad",
+"h": "seq1/d01_Situation_Qu_est_ce_qu_un_fichier.html"
+},
+{
 "k": "ACTIVITE",
 "t": "Classeur numérique & localisation des données",
-"s": "Activité interactive de la séance",
+"s": "Activités 1 et 2 de la séance",
 "h": "seq1/01_Activite_Classeur_numerique_localisation_donnees.html"
-},
-{
-"k": "DOC",
-"t": "Activité 1 — Le classeur numérique",
-"s": "Fiche d'activité (PDF)",
-"drive": "1im_fFvBWoXiiUk4jFHNj15nXnJ7-JJ_t",
-"mode": "view"
-},
-{
-"k": "DOC",
-"t": "Activité 2 — Où sont les données ?",
-"s": "Fiche d'activité (PDF)",
-"drive": "13_psYmuSr8HFDk0T3VkVvLAOYUMn0lxg",
-"mode": "view"
 },
 {
 "k": "ACTIVITE",
@@ -198,20 +200,6 @@ const S=[
 "go": "Créer mon diaporama ↗"
 },
 {
-"k": "DOC",
-"t": "Diaporama de la séance 1",
-"s": "Document (PDF)",
-"drive": "1RFW-VOoM7yqOCZ9s1OKzrC1NksVSJT1U",
-"mode": "view"
-},
-{
-"k": "DOC",
-"t": "Activité 2 — Les données numériques",
-"s": "Document (PDF)",
-"drive": "1OCDKisLyRh-3ZaR8PIgRmftEEu95Wlv4",
-"mode": "view"
-},
-{
 "k": "TUTO",
 "t": "Tuto Drive",
 "s": "Je crée mes dossiers de Technologie pas à pas",
@@ -219,10 +207,9 @@ const S=[
 },
 {
 "k": "DOC",
-"t": "Arborescence du Drive de Technologie 5e",
-"s": "Modèle à suivre (PDF)",
-"drive": "1SSLOLaLeZH_UdYancBjAEWKwHQkKcsVo",
-"mode": "view"
+"t": "Modèle de mon Drive",
+"s": "Le modèle à reproduire dans mon Drive",
+"h": "seq1/d02_Modele_Arborescence_Drive.html"
 },
 {
 "k": "TUTO",
@@ -238,10 +225,22 @@ const S=[
 "mode": "view"
 },
 {
+"k": "SYNTHESE",
+"t": "Ranger son ordinateur comme son armoire",
+"s": "Disque, dossiers, fichiers : l'armoire de l'ordinateur",
+"h": "seq1/d03_Ranger_son_ordinateur_comme_son_armoire.html"
+},
+{
 "k": "JEU",
 "t": "Range l'armoire ! Le jeu de l'arborescence",
 "s": "Exercice interactif",
 "h": "seq1/04_Jeu_Range_l_armoire_arborescence.html"
+},
+{
+"k": "DOC",
+"t": "Convertir les octets",
+"s": "L'escalier des octets + 5 exercices corrigés",
+"h": "seq1/d04_Convertir_les_octets.html"
 },
 {
 "k": "SYNTHESE",
@@ -254,26 +253,24 @@ const S=[
 "t": "Quiz — Teste-toi : fichiers, dossiers et extensions",
 "s": "Quiz autocorrigé : je vois tout de suite si j'ai juste",
 "h": "seq1/05_Synthese_Arborescence_Drive.html#quiz"
-},
-{
-"k": "SYNTHESE",
-"t": "L'armoire et l'arborescence",
-"s": "Synthèse (PDF)",
-"drive": "1WzN8sP4NFTuCJKSohfG0dBS-GpbRumnd",
-"mode": "view"
-},
-{
-"k": "DOC",
-"t": "Conversion des octets",
-"s": "Exercice (PDF)",
-"drive": "1Yke59DuU2qYpoQTUCDH7j0i9cPXZr_7k",
-"mode": "view"
 }
 ]
 },
 {
 "t": "Séance 2 — Cybersécurité",
 "items": [
+{
+"k": "CONSIGNES",
+"t": "Consignes — Séance 2",
+"s": "Je commence ici : les étapes de la séance dans l'ordre",
+"h": "seq1/c2_Consignes_Seance2.html"
+},
+{
+"k": "DOC",
+"t": "Cybersécurité — Présentation",
+"s": "À quoi sert la séquence cybersécurité ?",
+"h": "seq1/d05_Cybersecurite_Presentation.html"
+},
 {
 "k": "ACTIVITE",
 "t": "Fichiers, taille & mots de passe",
@@ -287,44 +284,34 @@ const S=[
 "h": "seq1/06_Seance2_Fichiers_taille_mots_de_passe.html#quiz-taille"
 },
 {
-"k": "QUIZ",
-"t": "Quiz — Mots de passe et sécurité",
-"s": "Quiz autocorrigé : je vois tout de suite si j'ai juste",
-"h": "seq1/06_Seance2_Fichiers_taille_mots_de_passe.html#quiz-mdp"
-},
-{
-"k": "DOC",
-"t": "Présentation : la cybersécurité",
-"s": "Diaporama (PDF)",
-"drive": "1czS2kir5uubck-5-LzmtqfnfdYh-hCR_",
-"mode": "view"
-},
-{
-"k": "DOC",
-"t": "Les mots de passe",
-"s": "Document (PDF)",
-"drive": "1NWj_LvHkFv8U6Kz0JLW2ulfaLBvXF2Rp",
-"mode": "view"
+"k": "ACTIVITE",
+"t": "Mots de passe dépassés",
+"s": "Vidéos, recherches en équipe et bilan à compléter",
+"h": "seq1/d06_Mots_de_passe_depasses.html"
 },
 {
 "k": "DOC",
 "t": "Politique de gestion des mots de passe",
-"s": "Document (PDF)",
-"drive": "15eVR035Dnzt46PInQRUDCTihkw22MESZ",
-"mode": "view"
+"s": "Les règles du collège pour les mots de passe",
+"h": "seq1/d07_Politique_gestion_mots_de_passe.html"
 },
 {
 "k": "DOC",
 "t": "Que faire en cas de cyberattaque ?",
-"s": "Document (PDF)",
-"drive": "1B3HEmZ3ZzjHf53u7FETjGQKxM0fSzyVQ",
-"mode": "view"
+"s": "Les 3 étapes clés",
+"h": "seq1/d08_Que_faire_en_cas_de_cyberattaque.html"
 },
 {
 "k": "SYNTHESE",
 "t": "Synthèse — Fichiers, taille et mots de passe",
 "s": "Je retiens l'essentiel de la séance 2",
 "h": "seq1/07_Synthese_Seance2_Cybersecurite.html"
+},
+{
+"k": "QUIZ",
+"t": "Quiz — Mots de passe et sécurité",
+"s": "Quiz autocorrigé : je vois tout de suite si j'ai juste",
+"h": "seq1/06_Seance2_Fichiers_taille_mots_de_passe.html#quiz-mdp"
 }
 ]
 },
@@ -332,29 +319,16 @@ const S=[
 "t": "Séance 3 — Le phishing (hameçonnage)",
 "items": [
 {
-"k": "ACTIVITE",
-"t": "Phishing & hameçonnage",
-"s": "Activité interactive de la séance 3",
-"h": "seq1/08_Seance3_Phishing_hameconnage.html"
+"k": "CONSIGNES",
+"t": "Consignes — Séance 3",
+"s": "Je commence ici : les étapes de la séance dans l'ordre",
+"h": "seq1/c3_Consignes_Seance3.html"
 },
 {
-"k": "QUIZ",
-"t": "Quiz — Phishing et hameçonnage",
-"s": "Quiz autocorrigé : je vois tout de suite si j'ai juste",
-"h": "seq1/08_Seance3_Phishing_hameconnage.html#quiz-phishing"
-},
-{
-"k": "DOC",
-"t": "Le phishing",
-"s": "Diaporama (PDF)",
-"drive": "1TPxBdYxpVIdT80G3P7WMXehEsGDBUKwr",
-"mode": "view"
-},
-{
-"k": "DOC",
-"t": "Cyberattaque avec Netsim",
-"s": "Document (PDF)",
-"drive": "144kja584HXRqOS-VXq6qR981VNq0zBq_",
+"k": "VIDEO",
+"t": "Le faux message « Réception colis »",
+"s": "Vidéo",
+"drive": "1cq3qXIi0RuCPIsx5KmDgwr0fw9l4uugn",
 "mode": "view"
 },
 {
@@ -365,17 +339,34 @@ const S=[
 "mode": "view"
 },
 {
-"k": "VIDEO",
-"t": "Le faux message « Réception colis »",
-"s": "Vidéo",
-"drive": "1cq3qXIi0RuCPIsx5KmDgwr0fw9l4uugn",
-"mode": "view"
+"k": "ACTIVITE",
+"t": "Phishing et hameçonnage",
+"s": "Situation, enquête en équipe et bilan",
+"h": "seq1/d09_Phishing_et_hameconnage.html"
+},
+{
+"k": "ACTIVITE",
+"t": "Phishing & hameçonnage",
+"s": "Activité interactive : le mail suspect",
+"h": "seq1/08_Seance3_Phishing_hameconnage.html"
+},
+{
+"k": "DOC",
+"t": "Netsim — Vol d'identifiants",
+"s": "Pour aller plus loin : comment le pirate vole les identifiants",
+"h": "seq1/d10_Netsim_Vol_d_identifiants.html"
 },
 {
 "k": "SYNTHESE",
 "t": "Synthèse — Le phishing",
 "s": "Je retiens l'essentiel de la séance 3",
 "h": "seq1/09_Synthese_Seance3_Phishing.html"
+},
+{
+"k": "QUIZ",
+"t": "Quiz — Phishing et hameçonnage",
+"s": "Quiz autocorrigé : je vois tout de suite si j'ai juste",
+"h": "seq1/08_Seance3_Phishing_hameconnage.html#quiz-phishing"
 },
 {
 "k": "QUIZ",
@@ -392,6 +383,57 @@ const S=[
 ],
 "items": [
 {
+"k": "CONSIGNES",
+"t": "Consignes — Séances 4 et 5",
+"s": "Je commence ici : les étapes des séances dans l'ordre",
+"h": "seq1/c4_Consignes_Seances4_5.html"
+},
+{
+"k": "ACTIVITE",
+"t": "Le plagiat",
+"s": "Les 2 situations, l'enquête et le bilan à compléter",
+"h": "seq1/d11_Le_plagiat.html"
+},
+{
+"k": "VIDEO",
+"t": "Hadopi en vidéo",
+"s": "Vidéo",
+"drive": "1d-dgcsCs1d20kWg-HTpu9jtLM8fkl_sc",
+"mode": "view"
+},
+{
+"k": "VIDEO",
+"t": "Le plagiat expliqué en vidéo",
+"s": "Vidéo",
+"drive": "14PZCJYjsf26Sir7nMuaC75FHW9h6iuC_",
+"mode": "view"
+},
+{
+"k": "SYNTHESE",
+"t": "Fiche 1 — La notion d'œuvre protégée",
+"s": "Synthèse Hadopi",
+"h": "seq1/d12_Hadopi_Fiche1_Oeuvre_protegee.html"
+},
+{
+"k": "SYNTHESE",
+"t": "Fiche 6 — Trouver des ressources sur Internet",
+"s": "Synthèse Hadopi",
+"h": "seq1/d13_Hadopi_Fiche6_Ressources_internet.html"
+},
+{
+"k": "SYNTHESE",
+"t": "Fiche 7 — Le téléchargement illégal",
+"s": "Synthèse Hadopi",
+"h": "seq1/d14_Hadopi_Fiche7_Telechargement_illegal.html"
+},
+{
+"k": "FICHIER",
+"t": "Plagiat : une fraude courante",
+"s": "Lien à ouvrir",
+"drive": "1lseMeg0gQWM1rLxsnAYHaQT7Lf4s52Ff",
+"mode": "dl"
+},
+{
 "k": "LOGICIEL",
 "t": "Installer BDnF",
 "s": "Je mets le logiciel de BD sur ma clé USB",
@@ -404,60 +446,10 @@ const S=[
 "h": "seq1/11_BDnF_BD_cyberharcelement.html"
 },
 {
-"k": "DOC",
-"t": "Le plagiat",
-"s": "Diaporama (PDF)",
-"drive": "1oxDsEbauYiAdZr9r8-viGk1zenHCVXBR",
-"mode": "view"
-},
-{
-"k": "SYNTHESE",
-"t": "Fiche 1 — Qu'est-ce qu'une œuvre protégée ?",
-"s": "Synthèse (PDF)",
-"drive": "1Fk_a7FKg-6CJXpMrVOzIMVQZPZ4g49SQ",
-"mode": "view"
-},
-{
-"k": "SYNTHESE",
-"t": "Fiche 6 — Trouver des ressources sur Internet",
-"s": "Synthèse (PDF)",
-"drive": "1wz8CXuOcGuB_BM6EU4r4nclNXPkgUc0d",
-"mode": "view"
-},
-{
-"k": "SYNTHESE",
-"t": "Fiche 7 — Le téléchargement illégal",
-"s": "Synthèse (PDF)",
-"drive": "1mN-lwLQ4Ou0ybjA7V4CczryUGsVTW_3l",
-"mode": "view"
-},
-{
-"k": "FICHIER",
-"t": "Plagiat : une fraude courante",
-"s": "Lien à ouvrir",
-"drive": "1lseMeg0gQWM1rLxsnAYHaQT7Lf4s52Ff",
-"mode": "dl"
-},
-{
-"k": "VIDEO",
-"t": "Le plagiat expliqué en vidéo",
-"s": "Vidéo",
-"drive": "14PZCJYjsf26Sir7nMuaC75FHW9h6iuC_",
-"mode": "view"
-},
-{
-"k": "VIDEO",
-"t": "Hadopi en vidéo",
-"s": "Vidéo",
-"drive": "1d-dgcsCs1d20kWg-HTpu9jtLM8fkl_sc",
-"mode": "view"
-},
-{
 "k": "EVAL",
-"t": "Évaluation de la séquence",
-"s": "Évaluation (PDF)",
-"drive": "1qKNLzhXPJT7OpnmJ9MVfJNCevlvMuVcO",
-"mode": "view"
+"t": "Évaluation — Cybersécurité",
+"s": "Les questions de l'évaluation",
+"h": "seq1/d15_Evaluation_Cybersecurite.html"
 }
 ]
 },
@@ -1007,6 +999,7 @@ const S=[
 ]
 }
 ];
+const ARCH=[{"t": "Séquence 1 — Les données numériques", "seances": [{"t": "Séance 1", "items": [{"k": "DOC", "t": "Activité 1 — Le classeur numérique", "s": "Fiche d'activité (PDF)", "drive": "1im_fFvBWoXiiUk4jFHNj15nXnJ7-JJ_t", "mode": "view"}, {"k": "DOC", "t": "Activité 2 — Où sont les données ?", "s": "Fiche d'activité (PDF)", "drive": "13_psYmuSr8HFDk0T3VkVvLAOYUMn0lxg", "mode": "view"}, {"k": "DOC", "t": "Séance 1 — Qu'est-ce qu'un fichier ?", "s": "Fiche d'activité (PDF)", "drive": "1RFW-VOoM7yqOCZ9s1OKzrC1NksVSJT1U", "mode": "view"}, {"k": "DOC", "t": "Activité 2 — Les données numériques", "s": "Fiche d'activité (PDF)", "drive": "1OCDKisLyRh-3ZaR8PIgRmftEEu95Wlv4", "mode": "view"}, {"k": "DOC", "t": "Arborescence du Drive de Technologie 5e", "s": "Modèle (PDF)", "drive": "1SSLOLaLeZH_UdYancBjAEWKwHQkKcsVo", "mode": "view"}, {"k": "SYNTHESE", "t": "L'armoire et l'arborescence", "s": "Synthèse (PDF)", "drive": "1WzN8sP4NFTuCJKSohfG0dBS-GpbRumnd", "mode": "view"}, {"k": "DOC", "t": "Conversion des octets", "s": "Exercice (PDF)", "drive": "1Yke59DuU2qYpoQTUCDH7j0i9cPXZr_7k", "mode": "view"}]}, {"t": "Séance 2", "items": [{"k": "DOC", "t": "Présentation : la cybersécurité", "s": "PDF", "drive": "1czS2kir5uubck-5-LzmtqfnfdYh-hCR_", "mode": "view"}, {"k": "DOC", "t": "Les mots de passe", "s": "PDF", "drive": "1NWj_LvHkFv8U6Kz0JLW2ulfaLBvXF2Rp", "mode": "view"}, {"k": "DOC", "t": "Politique de gestion des mots de passe", "s": "PDF", "drive": "15eVR035Dnzt46PInQRUDCTihkw22MESZ", "mode": "view"}, {"k": "DOC", "t": "Que faire en cas de cyberattaque ?", "s": "PDF", "drive": "1B3HEmZ3ZzjHf53u7FETjGQKxM0fSzyVQ", "mode": "view"}]}, {"t": "Séance 3", "items": [{"k": "DOC", "t": "Le phishing", "s": "PDF", "drive": "1TPxBdYxpVIdT80G3P7WMXehEsGDBUKwr", "mode": "view"}, {"k": "DOC", "t": "Cyberattaque avec Netsim", "s": "PDF", "drive": "144kja584HXRqOS-VXq6qR981VNq0zBq_", "mode": "view"}]}, {"t": "Séances 4 et 5", "items": [{"k": "DOC", "t": "Le plagiat", "s": "PDF", "drive": "1oxDsEbauYiAdZr9r8-viGk1zenHCVXBR", "mode": "view"}, {"k": "SYNTHESE", "t": "Fiche 1 — Qu'est-ce qu'une œuvre protégée ?", "s": "PDF", "drive": "1Fk_a7FKg-6CJXpMrVOzIMVQZPZ4g49SQ", "mode": "view"}, {"k": "SYNTHESE", "t": "Fiche 6 — Trouver des ressources sur Internet", "s": "PDF", "drive": "1wz8CXuOcGuB_BM6EU4r4nclNXPkgUc0d", "mode": "view"}, {"k": "SYNTHESE", "t": "Fiche 7 — Le téléchargement illégal", "s": "PDF", "drive": "1mN-lwLQ4Ou0ybjA7V4CczryUGsVTW_3l", "mode": "view"}, {"k": "EVAL", "t": "Évaluation de la séquence", "s": "PDF", "drive": "1qKNLzhXPJT7OpnmJ9MVfJNCevlvMuVcO", "mode": "view"}]}]}];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1019,12 +1012,12 @@ const short=t=>t.replace(/\s+—.*$/,'');
 
 function card(r){const ty=T[r.k];const st=`style="--c:var(--${r.k});--cb:var(--${r.k}b)"`;
  const inner=`<span class="ic">${ty.i}</span><span class="bd"><span class="tag">${ty.l}</span><b>${esc(r.t)}</b><span class="s">${esc(r.s)}</span></span>`;
- if(r.h) return `<a class="card" href="${r.h}" ${st}>${inner}<span class="go">Ouvrir →</span></a>`;
- if(r.u) return `<a class="card" href="${r.u}" target="_blank" rel="noopener" ${st}>${inner}<span class="go">${esc(r.go||'Ouvrir ↗')}</span></a>`;
- if(r.drive) return `<a class="card" href="https://drive.google.com/file/d/${r.drive}/view" target="_blank" rel="noopener" ${st}>${inner}<span class="go">${r.mode==='dl'?'Télécharger ↗':r.k==='VIDEO'?'Regarder ↗':'Ouvrir ↗'}</span></a>`;
+ if(r.h) return `<a class="card${r.k==='CONSIGNES'?' cons':''}" href="${r.h}" ${st}>${inner}<span class="go">Ouvrir →</span></a>`;
+ if(r.u) return `<a class="card${r.k==='CONSIGNES'?' cons':''}" href="${r.u}" target="_blank" rel="noopener" ${st}>${inner}<span class="go">${esc(r.go||'Ouvrir ↗')}</span></a>`;
+ if(r.drive) return `<a class="card${r.k==='CONSIGNES'?' cons':''}" href="https://drive.google.com/file/d/${r.drive}/view" target="_blank" rel="noopener" ${st}>${inner}<span class="go">${r.mode==='dl'?'Télécharger ↗':r.k==='VIDEO'?'Regarder ↗':'Ouvrir ↗'}</span></a>`;
  const src=r.yt?`https://www.youtube-nocookie.com/embed/${r.yt}`:`https://drive.google.com/file/d/${r.drive}/preview`;
  const ext=r.yt?`https://www.youtube.com/watch?v=${r.yt}`:`https://drive.google.com/file/d/${r.drive}/view`;
- return `<button class="card" ${st} data-src="${src}" data-ext="${ext}" data-t="${esc(r.t)}">${inner}<span class="go">${r.k==='VIDEO'?'Regarder ▶':'Voir 👁'}</span></button>`}
+ return `<button class="card${r.k==='CONSIGNES'?' cons':''}" ${st} data-src="${src}" data-ext="${ext}" data-t="${esc(r.t)}">${inner}<span class="go">${r.k==='VIDEO'?'Regarder ▶':'Voir 👁'}</span></button>`}
 
 /* ===== menu ===== */
 function buildNav(filter){
@@ -1036,7 +1029,8 @@ function buildNav(filter){
   <a href="#quiz" data-id="quiz"><i>🧩</i><span class="t">Tous les quiz autocorrigés</span><span class="c">${quizzes.length}</span></a>
   <a href="#aide" data-id="aide"><i>❓</i><span class="t">Comment utiliser le site ?</span></a><div class="grp">Séquences</div>`+
   S.map(s=>{const nn=nums(s);return `<a href="#${s.id}" data-id="${s.id}"><i>S${s.n}</i><span class="t">${esc(s.t)}</span><span class="c">${count(s)}</span></a>`+
-   (s.id===cur?s.seances.map((x,j)=>`<a class="sub" href="#${s.id}-${j}">${esc(x.t)}</a>`).join(''):'')}).join('');
+   (s.id===cur?s.seances.map((x,j)=>`<a class="sub" href="#${s.id}-${j}">${esc(x.t)}</a>`).join(''):'')}).join('')+
+  (ARCH.length?`<div class="grp">Archives</div><a href="#archives" data-id="archives"><i>🗄️</i><span class="t">Archives (anciens PDF)</span><span class="c">${ARCH.reduce((n,a)=>n+a.seances.reduce((m,x)=>m+x.items.length,0),0)}</span></a>`:'');
  markNav()}
 function markNav(){const id=(location.hash||'#accueil').slice(1).split('-')[0];document.querySelectorAll('#nav a[data-id]').forEach(a=>a.classList.toggle('on',a.dataset.id===id))}
 
@@ -1051,7 +1045,7 @@ function home(){
   <a href="#aide"><span class="big">❓</span><b>Comment marche le site ?</b><p>Le mode d'emploi en images, étape par étape.</p><span class="btn">Mode d'emploi →</span></a>
  </div>
  <h2>🧭 Comment travailler une séance ?</h2>
- <div class="how">${["ACTIVITE","DOC","VIDEO","SYNTHESE"].map(k=>`<div><span class="ico">${T[k].i}</span><b>${T[k].l}</b><p>${T[k].d}</p></div>`).join('')}</div>
+ <div class="how">${["CONSIGNES","ACTIVITE","DOC","SYNTHESE"].map(k=>`<div><span class="ico">${T[k].i}</span><b>${T[k].l}</b><p>${T[k].d}</p></div>`).join('')}</div>
  <p style="color:var(--gris);font-size:.9rem;margin:10px 2px 0">N'oublie pas : range toujours ton travail dans ton <b>Drive</b>, dans le bon dossier.</p>
  <h2>📚 Les séquences</h2>
  <div class="seqgrid">${S.map(s=>`<a href="#${s.id}"><i>S${s.n}</i><span><b>${esc(s.t)}</b><small>${s.seances.length} séances · ${count(s)} ressources</small></span></a>`).join('')}</div>
@@ -1085,8 +1079,12 @@ function seqView(s){
   <div class="list">${x.items.map(card).join('')}</div></div></details>`}).join('')}
  <div class="pn">${prev?`<a href="#${prev.id}">← Séquence ${prev.n} — ${esc(prev.t)}</a>`:'<span></span>'}${next?`<a href="#${next.id}">Séquence ${next.n} — ${esc(next.t)} →</a>`:'<span></span>'}</div>`}
 
+function archView(){
+ return `<div class="hero"><div class="num">🗄️</div><div class="k">Archives</div><h1>Les anciens documents PDF</h1><p>Ces fiches existent maintenant en version web (HTML) directement dans les séances. Les PDF d'origine sont gardés ici.</p></div>
+ <div class="archnote">👉 Pour travailler, va plutôt dans ta <b>séquence</b> et commence par la carte <b>📋 CONSIGNES</b> de ta séance.</div>
+ ${ARCH.map(a=>`<h2>${esc(a.t)}</h2>`+a.seances.map(x=>`<details class="seance"><summary><h3>${esc(x.t)}</h3><span class="cnt">${x.items.length} PDF</span><span class="chev">▼</span></summary><div class="body"><div class="list">${x.items.map(card).join('')}</div></div></details>`).join('')).join('')}`}
 function route(){const h=(location.hash||'#accueil').slice(1),[id,j]=h.split('-'),s=S.find(x=>x.id===id);
- $('#main').innerHTML=(s?seqView(s):id==='quiz'?quizView():id==='aide'?aideView():home())+'<footer>Technologie 5e — M\'RASSI<span id="gcv">'+(typeof GCV!=='undefined'&&GCV?' · 👀 '+GCV+' visites':'')+'</span></footer>';
+ $('#main').innerHTML=(s?seqView(s):id==='quiz'?quizView():id==='aide'?aideView():id==='archives'?archView():home())+'<footer>Technologie 5e — M\'RASSI<span id="gcv">'+(typeof GCV!=='undefined'&&GCV?' · 👀 '+GCV+' visites':'')+'</span></footer>';
  buildNav($('#q').value);$('#side').classList.remove('open');
  const el=j!==undefined&&document.getElementById(h);if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView();}else window.scrollTo(0,0)}
 

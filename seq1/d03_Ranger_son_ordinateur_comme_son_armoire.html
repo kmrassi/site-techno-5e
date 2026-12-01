@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranger son ordinateur comme son armoire</title>
+</head>
+<body>
+<style>
+:root{--vert:#0f5c4d;--vert2:#1a8a72;--clair:#e8f5f1;--fond:#f4f7f6;--txt:#1d2a28;--gris:#5f6f6a;--ligne:#dbe6e2;--accent:#f2a33a;--jaune:#fff8ec;--bleu:#1f4f8f;--bleub:#e2ecfa;--rouge:#b42318;--rougeb:#fde7e4}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:860px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--vert),var(--vert2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.15rem;color:var(--vert)}
+.card h3{margin:14px 0 6px;font-size:1.02rem;color:var(--bleu)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--clair);border-left:5px solid var(--vert2);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.steps{list-style:none;padding:0!important;margin:0;counter-reset:st}
+.steps>li{position:relative;padding:12px 14px 12px 58px;margin:0 0 10px!important;background:#fff;border:1px solid var(--ligne);border-radius:12px}
+.steps>li::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:11px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps>li b.t{display:block;font-size:1.03rem;margin-bottom:2px}
+.go{display:inline-block;margin-top:6px;background:var(--vert);color:#fff!important;text-decoration:none;border-radius:99px;padding:5px 14px;font-weight:700;font-size:.9rem}
+.go.alt{background:var(--bleu)}
+.go:hover{filter:brightness(1.1)}
+figure{margin:12px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--ligne);border-radius:10px;background:#fff}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--vert)}
+input.r{border:0;border-bottom:2px dotted var(--vert2);background:#f7fbfa;font:inherit;padding:2px 6px;min-width:120px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfdfc}
+details.corr{margin-top:10px;border:1px dashed var(--vert2);border-radius:10px;padding:8px 12px;background:#fbfdfc}
+details.corr summary{cursor:pointer;font-weight:700;color:var(--vert)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.bank span{background:var(--bleub);color:var(--bleu);border-radius:99px;padding:2px 10px;font-weight:600;font-size:.9rem}
+.rendu{background:var(--bleub);border-left:5px solid var(--bleu);border-radius:10px;padding:10px 14px;margin:10px 0}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.go,details.corr{display:none!important}body{background:#fff;font-size:13px}.card,.steps>li{break-inside:avoid}a[style*="position:fixed"]{display:none!important}}
+</style><div class="w"><div class="top"><div class="k">Séquence 1 · Séance 1 · Synthèse</div><h1>🧠 Ranger son ordinateur comme son armoire</h1><p>Dans ta chambre, tu ranges tes vêtements dans une armoire, avec des tiroirs. L'ordinateur range ses informations exactement de la même façon !</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div><div class="card"><h2>L'armoire et son arborescence</h2><figure><img src="img/armoire_modele.png" alt="Armoire avec tiroirs T-shirts, Pantalons, Chaussettes et petit tiroir Sport, et son arborescence"></figure></div><div class="card"><h2>Ce qu'il faut comprendre</h2><ul><li><b>L'armoire</b>, c'est le <b>disque</b> de l'ordinateur : le grand meuble qui contient tout.</li><li><b>Les tiroirs</b>, ce sont les <b>dossiers</b> : ils servent à trier et à ranger.</li><li><b>Les vêtements</b>, ce sont les <b>fichiers</b> : les vraies informations (un cours, une photo, une chanson).</li><li><b>Un tiroir dans un tiroir</b> : dans le tiroir Chaussettes, il y a un petit tiroir Sport. Dans l'ordinateur, c'est un <b>sous-dossier</b> : un dossier rangé dans un autre dossier. On peut en mettre autant qu'on veut !</li></ul><div class="retenir">🌳 Le dessin de droite ressemble à un arbre avec ses branches : on l'appelle une <b>arborescence</b>.</div></div><div class="card"><h2>Pour trouver un fichier : suivre le chemin</h2><p>Le matin, pour trouver tes chaussettes de foot, tu ne vides pas toute l'armoire. Tu ouvres le tiroir Chaussettes, puis le petit tiroir Sport, et tu prends la paire. L'ordinateur fait pareil :</p><div class="info" style="font-weight:700;font-size:1.05rem">Armoire › Chaussettes › Sport › Paire de foot</div><p>Ce chemin s'appelle le <b>chemin d'accès</b>.</p></div><div class="card"><h2>Les bonnes habitudes de rangement</h2><ol><li><b>Pas de vrac.</b> Si tout est mélangé dans un seul tiroir, on perd du temps. Pareil pour un bureau d'ordinateur plein de fichiers.</li><li><b>Des noms clairs.</b> Un tiroir appelé « Trucs » n'aide personne. Un dossier doit avoir un nom qui dit ce qu'il contient.</li><li><b>Un tiroir dans un tiroir.</b> Comme le petit tiroir Sport, on peut créer un sous-dossier pour trier encore mieux.</li></ol></div><div class="card"><h2>✏️ À toi de jouer !</h2><p>Range ces vêtements dans l'armoire, puis complète l'arborescence : <b>Pull vert, Short, Bonnet, Sweat, Écharpe, Bermuda</b>. Choisis toi-même le nom des 3 tiroirs.</p><figure><img src="img/armoire_a_toi.png" alt="Armoire vide à compléter avec 3 tiroirs"></figure><table><tr><th>Tiroir (dossier)</th><th>Vêtements (fichiers)</th></tr><tr><td><input class="r" style="width:160px" aria-label="mot à compléter"></td><td><input class="r" style="width:140px" aria-label="mot à compléter"> <input class="r" style="width:140px" aria-label="mot à compléter"></td></tr><tr><td><input class="r" style="width:160px" aria-label="mot à compléter"></td><td><input class="r" style="width:140px" aria-label="mot à compléter"> <input class="r" style="width:140px" aria-label="mot à compléter"></td></tr><tr><td><input class="r" style="width:160px" aria-label="mot à compléter"></td><td><input class="r" style="width:140px" aria-label="mot à compléter"> <input class="r" style="width:140px" aria-label="mot à compléter"></td></tr></table><details class="corr"><summary>✅ Une solution possible (après avoir essayé !)</summary><p>Tiroir <b>Hiver</b> : Bonnet, Écharpe · Tiroir <b>Hauts</b> : Pull vert, Sweat · Tiroir <b>Bas</b> : Short, Bermuda. D'autres rangements sont possibles, l'important est que le nom du tiroir dise ce qu'il contient.</p></details></div></div>
+<a href="../index.html#seq1-0" style="position:fixed;bottom:16px;left:16px;z-index:99999;background:#0f5c4d;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Retour à la séance</a>
+<script data-goatcounter="https://mrassi-techno5e.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script id="ouvre-ancre">(function(){function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;
+for(var n=el;n&&n!==document.body;n=n.parentElement){if(!n.id)continue;var t=document.querySelector('[aria-controls="'+n.id+'"],[data-pane="'+n.id+'"],[data-tab="'+n.id+'"],[data-target="#'+n.id+'"],[data-target="'+n.id+'"]');if(t&&t!==el)t.click();}
+setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"});el.style.transition="box-shadow .4s";el.style.boxShadow="0 0 0 4px #f2a33a";setTimeout(function(){el.style.boxShadow=""},2500)},150)}
+window.addEventListener("load",function(){setTimeout(go,250)});window.addEventListener("hashchange",go)})();</script>
+</body>
+</html>

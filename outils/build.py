@@ -86,6 +86,17 @@ def quiz(h, titre, sous="Quiz autocorrigé : je vois tout de suite si j'ai juste
     return {"k": "QUIZ", "t": titre, "s": sous, "h": h}
 
 # ---------- contenu ----------
+HERE = os.path.dirname(os.path.abspath(__file__))
+exec(open(os.path.join(HERE, "pages_seq1.py"), encoding="utf-8").read())   # -> P
+
+def pg(rel, sous, typ="DOC"):
+    """Page HTML issue d'un PDF (ou page de consignes)."""
+    titre, html = P[rel]
+    write_activity(rel, html, titre)
+    return {"k": typ, "t": titre, "s": sous, "h": rel}
+
+ARCH = []   # [{"t": "Séquence ...", "seances": [{"t":..., "items":[doc...]}]}]
+
 S = []
 
 # ===== Séquence 1 =====
@@ -98,61 +109,82 @@ s1 = {"id": "seq1", "n": "1", "t": "Les données numériques",
       "seances": []}
 p = drives(2)
 s1["seances"].append({"t": "Séance 1 — Où sont les données numériques ?", "items": [
+    pg("seq1/c1_Consignes_Seance1.html", "Je commence ici : les étapes de la séance dans l'ordre", "CONSIGNES"),
+    pg("seq1/d01_Situation_Qu_est_ce_qu_un_fichier.html", "Situation de départ : le message d'erreur du Digipad", "DOC"),
     act("seq1/01_Activite_Classeur_numerique_localisation_donnees.html", code(2),
-        "Classeur numérique & localisation des données", "Activité interactive de la séance"),
-    doc(p[0], "Activité 1 — Le classeur numérique", "Fiche d'activité (PDF)", "DOC"),
-    doc(p[1], "Activité 2 — Où sont les données ?", "Fiche d'activité (PDF)", "DOC"),
+        "Classeur numérique & localisation des données", "Activités 1 et 2 de la séance"),
     {"k": "ACTIVITE", "t": "Activité 2 — Mon diaporama « Mes données numériques »",
      "s": "Je crée ma copie du diaporama, je la renomme et je la range dans « 0_Rentrée »",
      "u": SLIDES_COPY, "go": "Créer mon diaporama ↗"},
-    doc(p[2], "Diaporama de la séance 1", "Document (PDF)", "DOC"),
-    doc(p[3], "Activité 2 — Les données numériques", "Document (PDF)", "DOC"),
     act("seq1/02_Tuto_Drive.html", code(3), "Tuto Drive", "Je crée mes dossiers de Technologie pas à pas", "TUTO"),
-    doc(drives(3)[0], "Arborescence du Drive de Technologie 5e", "Modèle à suivre (PDF)", "DOC"),
+    pg("seq1/d02_Modele_Arborescence_Drive.html", "Le modèle à reproduire dans mon Drive", "DOC"),
     act("seq1/03_Tuto_video_Organiser_mon_Drive.html", code(4), "Tuto vidéo — Organiser mon Drive", "Je regarde et je fais pareil", "TUTO"),
     doc(drives(4)[0], "Vidéo : bien tenir son Drive en 5e", "Vidéo", "VIDEO"),
+    pg("seq1/d03_Ranger_son_ordinateur_comme_son_armoire.html", "Disque, dossiers, fichiers : l'armoire de l'ordinateur", "SYNTHESE"),
     act("seq1/04_Jeu_Range_l_armoire_arborescence.html", code(5), "Range l'armoire ! Le jeu de l'arborescence", "Exercice interactif", "JEU"),
+    pg("seq1/d04_Convertir_les_octets.html", "L'escalier des octets + 5 exercices corrigés", "DOC"),
     act("seq1/05_Synthese_Arborescence_Drive.html", code(6), "Synthèse — L'arborescence du Drive", "Je retiens l'essentiel de la séance 1", "SYNTHESE"),
     quiz("seq1/05_Synthese_Arborescence_Drive.html#quiz", "Quiz — Teste-toi : fichiers, dossiers et extensions"),
-    doc(drives(6)[0], "L'armoire et l'arborescence", "Synthèse (PDF)", "SYNTHESE"),
-    doc(drives(6)[1], "Conversion des octets", "Exercice (PDF)", "DOC"),
 ]})
+A1 = [doc(p[0], "Activité 1 — Le classeur numérique", "Fiche d'activité (PDF)", "DOC"),
+      doc(p[1], "Activité 2 — Où sont les données ?", "Fiche d'activité (PDF)", "DOC"),
+      doc(p[2], "Séance 1 — Qu'est-ce qu'un fichier ?", "Fiche d'activité (PDF)", "DOC"),
+      doc(p[3], "Activité 2 — Les données numériques", "Fiche d'activité (PDF)", "DOC"),
+      doc(drives(3)[0], "Arborescence du Drive de Technologie 5e", "Modèle (PDF)", "DOC"),
+      doc(drives(6)[0], "L'armoire et l'arborescence", "Synthèse (PDF)", "SYNTHESE"),
+      doc(drives(6)[1], "Conversion des octets", "Exercice (PDF)", "DOC")]
 p = drives(7)
 s1["seances"].append({"t": "Séance 2 — Cybersécurité", "items": [
+    pg("seq1/c2_Consignes_Seance2.html", "Je commence ici : les étapes de la séance dans l'ordre", "CONSIGNES"),
+    pg("seq1/d05_Cybersecurite_Presentation.html", "À quoi sert la séquence cybersécurité ?", "DOC"),
     act("seq1/06_Seance2_Fichiers_taille_mots_de_passe.html", code(7), "Fichiers, taille & mots de passe", "Activité interactive de la séance 2"),
     quiz("seq1/06_Seance2_Fichiers_taille_mots_de_passe.html#quiz-taille", "Quiz — Fichier et taille"),
-    quiz("seq1/06_Seance2_Fichiers_taille_mots_de_passe.html#quiz-mdp", "Quiz — Mots de passe et sécurité"),
-    doc(p[0], "Présentation : la cybersécurité", "Diaporama (PDF)", "DOC"),
-    doc(p[1], "Les mots de passe", "Document (PDF)", "DOC"),
-    doc(p[2], "Politique de gestion des mots de passe", "Document (PDF)", "DOC"),
-    doc(p[3], "Que faire en cas de cyberattaque ?", "Document (PDF)", "DOC"),
+    pg("seq1/d06_Mots_de_passe_depasses.html", "Vidéos, recherches en équipe et bilan à compléter", "ACTIVITE"),
+    pg("seq1/d07_Politique_gestion_mots_de_passe.html", "Les règles du collège pour les mots de passe", "DOC"),
+    pg("seq1/d08_Que_faire_en_cas_de_cyberattaque.html", "Les 3 étapes clés", "DOC"),
     act("seq1/07_Synthese_Seance2_Cybersecurite.html", code(8), "Synthèse — Fichiers, taille et mots de passe", "Je retiens l'essentiel de la séance 2", "SYNTHESE"),
+    quiz("seq1/06_Seance2_Fichiers_taille_mots_de_passe.html#quiz-mdp", "Quiz — Mots de passe et sécurité"),
 ]})
+A2 = [doc(p[0], "Présentation : la cybersécurité", "PDF", "DOC"),
+      doc(p[1], "Les mots de passe", "PDF", "DOC"),
+      doc(p[2], "Politique de gestion des mots de passe", "PDF", "DOC"),
+      doc(p[3], "Que faire en cas de cyberattaque ?", "PDF", "DOC")]
 p = drives(9)
 s1["seances"].append({"t": "Séance 3 — Le phishing (hameçonnage)", "items": [
-    act("seq1/08_Seance3_Phishing_hameconnage.html", code(9), "Phishing & hameçonnage", "Activité interactive de la séance 3"),
-    quiz("seq1/08_Seance3_Phishing_hameconnage.html#quiz-phishing", "Quiz — Phishing et hameçonnage"),
-    doc(p[0], "Le phishing", "Diaporama (PDF)", "DOC"),
-    doc(p[1], "Cyberattaque avec Netsim", "Document (PDF)", "DOC"),
-    doc(p[2], "L'hameçonnage : comment pêcher un naïf ?", "Vidéo", "VIDEO"),
+    pg("seq1/c3_Consignes_Seance3.html", "Je commence ici : les étapes de la séance dans l'ordre", "CONSIGNES"),
     doc(p[3], "Le faux message « Réception colis »", "Vidéo", "VIDEO"),
+    doc(p[2], "L'hameçonnage : comment pêcher un naïf ?", "Vidéo", "VIDEO"),
+    pg("seq1/d09_Phishing_et_hameconnage.html", "Situation, enquête en équipe et bilan", "ACTIVITE"),
+    act("seq1/08_Seance3_Phishing_hameconnage.html", code(9), "Phishing & hameçonnage", "Activité interactive : le mail suspect"),
+    pg("seq1/d10_Netsim_Vol_d_identifiants.html", "Pour aller plus loin : comment le pirate vole les identifiants", "DOC"),
     act("seq1/09_Synthese_Seance3_Phishing.html", code(10), "Synthèse — Le phishing", "Je retiens l'essentiel de la séance 3", "SYNTHESE"),
+    quiz("seq1/08_Seance3_Phishing_hameconnage.html#quiz-phishing", "Quiz — Phishing et hameçonnage"),
     quiz("seq1/09_Synthese_Seance3_Phishing.html#quiz", "Quiz d'entraînement — Le phishing"),
 ]})
+A3 = [doc(p[0], "Le phishing", "PDF", "DOC"), doc(p[1], "Cyberattaque avec Netsim", "PDF", "DOC")]
 p = drives(11)
 s1["seances"].append({"t": "Séances 4 et 5 — Plagiat et droit d'auteur (Hadopi)",
     "note": ["Le logiciel BDnF s'installe directement sur la clé USB."], "items": [
+    pg("seq1/c4_Consignes_Seances4_5.html", "Je commence ici : les étapes des séances dans l'ordre", "CONSIGNES"),
+    pg("seq1/d11_Le_plagiat.html", "Les 2 situations, l'enquête et le bilan à compléter", "ACTIVITE"),
+    doc(p[7], "Hadopi en vidéo", "Vidéo", "VIDEO"),
+    doc(p[6], "Le plagiat expliqué en vidéo", "Vidéo", "VIDEO"),
+    pg("seq1/d12_Hadopi_Fiche1_Oeuvre_protegee.html", "Synthèse Hadopi", "SYNTHESE"),
+    pg("seq1/d13_Hadopi_Fiche6_Ressources_internet.html", "Synthèse Hadopi", "SYNTHESE"),
+    pg("seq1/d14_Hadopi_Fiche7_Telechargement_illegal.html", "Synthèse Hadopi", "SYNTHESE"),
+    doc(p[5], "Plagiat : une fraude courante", "Lien à ouvrir", "FICHIER"),
     act("seq1/10_Installer_BDnF.html", code(11, 0).replace("Clique sur le gros bouton rose <b>TÉLÉCHARGER L'APPLICATION</b>.</span></label></li></ul>", 'Clique sur le gros bouton rose <b>TÉLÉCHARGER L\'APPLICATION</b>.</span></label></li><li><label><input type="checkbox"> <span>💡 <b>Ça ne marche pas ?</b> Télécharge BDnF depuis le Drive du professeur (connecte-toi avec ton compte <b>ert.tn</b>) : <a href="https://drive.google.com/file/d/1w5sgu7g0HJgxvk0L0_h232tahA8jdP-3/view?usp=drive_link" target="_blank" rel="noopener"><code>📥 Télécharger BDnF (Drive)</code></a></span></label></li></ul>').replace('clique sur le lien du drive à gauche : <code>https://drive.google.com/file/d/1w5sgu7g0HJgxvk0L0_h232tahA8jdP-3/view?usp=drive_link</code>', 'Clique sur ce lien : <a href="https://bdnf.bnf.fr/fr" target="_blank" rel="noopener"><code>https://bdnf.bnf.fr/fr</code></a>'), "Installer BDnF", "Je mets le logiciel de BD sur ma clé USB", "LOGICIEL"),
     act("seq1/11_BDnF_BD_cyberharcelement.html", code(11, 1), "Fabrique ta BD sur le cyberharcèlement", "Activité avec le logiciel BDnF"),
-    doc(p[0], "Le plagiat", "Diaporama (PDF)", "DOC"),
-    doc(p[2], "Fiche 1 — Qu'est-ce qu'une œuvre protégée ?", "Synthèse (PDF)", "SYNTHESE"),
-    doc(p[4], "Fiche 6 — Trouver des ressources sur Internet", "Synthèse (PDF)", "SYNTHESE"),
-    doc(p[3], "Fiche 7 — Le téléchargement illégal", "Synthèse (PDF)", "SYNTHESE"),
-    doc(p[5], "Plagiat : une fraude courante", "Lien à ouvrir", "FICHIER"),
-    doc(p[6], "Le plagiat expliqué en vidéo", "Vidéo", "VIDEO"),
-    doc(p[7], "Hadopi en vidéo", "Vidéo", "VIDEO"),
-    doc(p[1], "Évaluation de la séquence", "Évaluation (PDF)", "EVAL"),
+    pg("seq1/d15_Evaluation_Cybersecurite.html", "Les questions de l'évaluation", "EVAL"),
 ]})
+A45 = [doc(p[0], "Le plagiat", "PDF", "DOC"),
+       doc(p[2], "Fiche 1 — Qu'est-ce qu'une œuvre protégée ?", "PDF", "SYNTHESE"),
+       doc(p[4], "Fiche 6 — Trouver des ressources sur Internet", "PDF", "SYNTHESE"),
+       doc(p[3], "Fiche 7 — Le téléchargement illégal", "PDF", "SYNTHESE"),
+       doc(p[1], "Évaluation de la séquence", "PDF", "EVAL")]
+ARCH.append({"t": "Séquence 1 — Les données numériques", "seances": [
+    {"t": "Séance 1", "items": A1}, {"t": "Séance 2", "items": A2},
+    {"t": "Séance 3", "items": A3}, {"t": "Séances 4 et 5", "items": A45}]})
 s1["seances"].append({"t": "📝 Préparer l'évaluation", "items": [
     act("seq1/12_Fiche_revision_Fichiers_dossiers_cybersecurite.html", code(12),
         "Fiche de révision — Fichiers, dossiers & cybersécurité", "Tout ce qu'il faut savoir pour l'évaluation", "SYNTHESE"),
@@ -291,7 +323,7 @@ S.append(s4)
 
 data = json.dumps(S, ensure_ascii=False, indent=0)
 tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "index_template.html"), encoding="utf-8").read()
-open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(tpl.replace("/*DATA*/[]", data))
+open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(tpl.replace("/*DATA*/[]", data).replace("/*ARCH*/[]", json.dumps(ARCH, ensure_ascii=False)))
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
 import importlib.util as _u
 _sp = _u.spec_from_file_location("ameliorer", os.path.join(os.path.dirname(os.path.abspath(__file__)), "ameliorer.py"))

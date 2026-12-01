@@ -8,7 +8,10 @@
 :root{--vert:#0f5c4d;--vert2:#1a8a72;--clair:#e8f5f1;--fond:#f4f7f6;--txt:#1d2a28;--gris:#66746f;--ligne:#dbe6e2;--accent:#f2a33a;
  --ACTIVITE:#1f4f8f;--ACTIVITEb:#e2ecfa;--JEU:#7c3aed;--JEUb:#efe7fd;--DOC:#475569;--DOCb:#e8edf3;--VIDEO:#b42318;--VIDEOb:#fde7e4;
  --TUTO:#a65411;--TUTOb:#fdeedd;--SYNTHESE:#5f2f9a;--SYNTHESEb:#efe6fa;--CORRIGE:#1f7a3d;--CORRIGEb:#e5f5ea;--EVAL:#9d174d;--EVALb:#fce7f3;
- --LOGICIEL:#334155;--LOGICIELb:#e2e8f0;--FICHIER:#0e7490;--FICHIERb:#dff3f7;--QUIZ:#c2410c;--QUIZb:#ffedd5}
+ --LOGICIEL:#334155;--LOGICIELb:#e2e8f0;--FICHIER:#0e7490;--FICHIERb:#dff3f7;--QUIZ:#c2410c;--QUIZb:#ffedd5;--CONSIGNES:#b45309;--CONSIGNESb:#fef3c7}
+.card.cons{background:#fff8ec;border:2px solid #f2a33a;border-left-width:8px;box-shadow:0 3px 10px rgba(242,163,58,.18)}
+.card.cons b{font-size:1.06rem}
+.archnote{background:#fff;border:1px solid var(--ligne);border-left:5px solid var(--gris);border-radius:12px;padding:12px 16px;margin:0 0 16px}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.5}
 a{color:inherit}
@@ -150,11 +153,13 @@ const T={
  SYNTHESE:{l:"SYNTHÈSE",i:"🧠",d:"Je retiens l'essentiel"},
  EVAL:{l:"ÉVALUATION",i:"📝",d:"Je montre ce que je sais"},
  CORRIGE:{l:"CORRECTION",i:"✅",d:"Je vérifie mon travail"},
- QUIZ:{l:"QUIZ",i:"🧩",d:"Je me teste, la correction est automatique"}
+ QUIZ:{l:"QUIZ",i:"🧩",d:"Je me teste, la correction est automatique"},
+ CONSIGNES:{l:"CONSIGNES",i:"📋",d:"Je commence ici : ce que je dois faire"}
 };
 
 /* ===== Séquences ===== */
 const S=/*DATA*/[];
+const ARCH=/*ARCH*/[];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -167,12 +172,12 @@ const short=t=>t.replace(/\s+—.*$/,'');
 
 function card(r){const ty=T[r.k];const st=`style="--c:var(--${r.k});--cb:var(--${r.k}b)"`;
  const inner=`<span class="ic">${ty.i}</span><span class="bd"><span class="tag">${ty.l}</span><b>${esc(r.t)}</b><span class="s">${esc(r.s)}</span></span>`;
- if(r.h) return `<a class="card" href="${r.h}" ${st}>${inner}<span class="go">Ouvrir →</span></a>`;
- if(r.u) return `<a class="card" href="${r.u}" target="_blank" rel="noopener" ${st}>${inner}<span class="go">${esc(r.go||'Ouvrir ↗')}</span></a>`;
- if(r.drive) return `<a class="card" href="https://drive.google.com/file/d/${r.drive}/view" target="_blank" rel="noopener" ${st}>${inner}<span class="go">${r.mode==='dl'?'Télécharger ↗':r.k==='VIDEO'?'Regarder ↗':'Ouvrir ↗'}</span></a>`;
+ if(r.h) return `<a class="card${r.k==='CONSIGNES'?' cons':''}" href="${r.h}" ${st}>${inner}<span class="go">Ouvrir →</span></a>`;
+ if(r.u) return `<a class="card${r.k==='CONSIGNES'?' cons':''}" href="${r.u}" target="_blank" rel="noopener" ${st}>${inner}<span class="go">${esc(r.go||'Ouvrir ↗')}</span></a>`;
+ if(r.drive) return `<a class="card${r.k==='CONSIGNES'?' cons':''}" href="https://drive.google.com/file/d/${r.drive}/view" target="_blank" rel="noopener" ${st}>${inner}<span class="go">${r.mode==='dl'?'Télécharger ↗':r.k==='VIDEO'?'Regarder ↗':'Ouvrir ↗'}</span></a>`;
  const src=r.yt?`https://www.youtube-nocookie.com/embed/${r.yt}`:`https://drive.google.com/file/d/${r.drive}/preview`;
  const ext=r.yt?`https://www.youtube.com/watch?v=${r.yt}`:`https://drive.google.com/file/d/${r.drive}/view`;
- return `<button class="card" ${st} data-src="${src}" data-ext="${ext}" data-t="${esc(r.t)}">${inner}<span class="go">${r.k==='VIDEO'?'Regarder ▶':'Voir 👁'}</span></button>`}
+ return `<button class="card${r.k==='CONSIGNES'?' cons':''}" ${st} data-src="${src}" data-ext="${ext}" data-t="${esc(r.t)}">${inner}<span class="go">${r.k==='VIDEO'?'Regarder ▶':'Voir 👁'}</span></button>`}
 
 /* ===== menu ===== */
 function buildNav(filter){
@@ -184,7 +189,8 @@ function buildNav(filter){
   <a href="#quiz" data-id="quiz"><i>🧩</i><span class="t">Tous les quiz autocorrigés</span><span class="c">${quizzes.length}</span></a>
   <a href="#aide" data-id="aide"><i>❓</i><span class="t">Comment utiliser le site ?</span></a><div class="grp">Séquences</div>`+
   S.map(s=>{const nn=nums(s);return `<a href="#${s.id}" data-id="${s.id}"><i>S${s.n}</i><span class="t">${esc(s.t)}</span><span class="c">${count(s)}</span></a>`+
-   (s.id===cur?s.seances.map((x,j)=>`<a class="sub" href="#${s.id}-${j}">${esc(x.t)}</a>`).join(''):'')}).join('');
+   (s.id===cur?s.seances.map((x,j)=>`<a class="sub" href="#${s.id}-${j}">${esc(x.t)}</a>`).join(''):'')}).join('')+
+  (ARCH.length?`<div class="grp">Archives</div><a href="#archives" data-id="archives"><i>🗄️</i><span class="t">Archives (anciens PDF)</span><span class="c">${ARCH.reduce((n,a)=>n+a.seances.reduce((m,x)=>m+x.items.length,0),0)}</span></a>`:'');
  markNav()}
 function markNav(){const id=(location.hash||'#accueil').slice(1).split('-')[0];document.querySelectorAll('#nav a[data-id]').forEach(a=>a.classList.toggle('on',a.dataset.id===id))}
 
@@ -199,7 +205,7 @@ function home(){
   <a href="#aide"><span class="big">❓</span><b>Comment marche le site ?</b><p>Le mode d'emploi en images, étape par étape.</p><span class="btn">Mode d'emploi →</span></a>
  </div>
  <h2>🧭 Comment travailler une séance ?</h2>
- <div class="how">${["ACTIVITE","DOC","VIDEO","SYNTHESE"].map(k=>`<div><span class="ico">${T[k].i}</span><b>${T[k].l}</b><p>${T[k].d}</p></div>`).join('')}</div>
+ <div class="how">${["CONSIGNES","ACTIVITE","DOC","SYNTHESE"].map(k=>`<div><span class="ico">${T[k].i}</span><b>${T[k].l}</b><p>${T[k].d}</p></div>`).join('')}</div>
  <p style="color:var(--gris);font-size:.9rem;margin:10px 2px 0">N'oublie pas : range toujours ton travail dans ton <b>Drive</b>, dans le bon dossier.</p>
  <h2>📚 Les séquences</h2>
  <div class="seqgrid">${S.map(s=>`<a href="#${s.id}"><i>S${s.n}</i><span><b>${esc(s.t)}</b><small>${s.seances.length} séances · ${count(s)} ressources</small></span></a>`).join('')}</div>
@@ -233,8 +239,12 @@ function seqView(s){
   <div class="list">${x.items.map(card).join('')}</div></div></details>`}).join('')}
  <div class="pn">${prev?`<a href="#${prev.id}">← Séquence ${prev.n} — ${esc(prev.t)}</a>`:'<span></span>'}${next?`<a href="#${next.id}">Séquence ${next.n} — ${esc(next.t)} →</a>`:'<span></span>'}</div>`}
 
+function archView(){
+ return `<div class="hero"><div class="num">🗄️</div><div class="k">Archives</div><h1>Les anciens documents PDF</h1><p>Ces fiches existent maintenant en version web (HTML) directement dans les séances. Les PDF d'origine sont gardés ici.</p></div>
+ <div class="archnote">👉 Pour travailler, va plutôt dans ta <b>séquence</b> et commence par la carte <b>📋 CONSIGNES</b> de ta séance.</div>
+ ${ARCH.map(a=>`<h2>${esc(a.t)}</h2>`+a.seances.map(x=>`<details class="seance"><summary><h3>${esc(x.t)}</h3><span class="cnt">${x.items.length} PDF</span><span class="chev">▼</span></summary><div class="body"><div class="list">${x.items.map(card).join('')}</div></div></details>`).join('')).join('')}`}
 function route(){const h=(location.hash||'#accueil').slice(1),[id,j]=h.split('-'),s=S.find(x=>x.id===id);
- $('#main').innerHTML=(s?seqView(s):id==='quiz'?quizView():id==='aide'?aideView():home())+'<footer>Technologie 5e — M\'RASSI<span id="gcv">'+(typeof GCV!=='undefined'&&GCV?' · 👀 '+GCV+' visites':'')+'</span></footer>';
+ $('#main').innerHTML=(s?seqView(s):id==='quiz'?quizView():id==='aide'?aideView():id==='archives'?archView():home())+'<footer>Technologie 5e — M\'RASSI<span id="gcv">'+(typeof GCV!=='undefined'&&GCV?' · 👀 '+GCV+' visites':'')+'</span></footer>';
  buildNav($('#q').value);$('#side').classList.remove('open');
  const el=j!==undefined&&document.getElementById(h);if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView();}else window.scrollTo(0,0)}
 
