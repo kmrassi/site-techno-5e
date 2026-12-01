@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculer le pourcentage d'erreur</title>
+</head>
+<body>
+<style>
+:root{--vert:#0f5c4d;--vert2:#1a8a72;--clair:#e8f5f1;--fond:#f4f7f6;--txt:#1d2a28;--gris:#5f6f6a;--ligne:#dbe6e2;--accent:#f2a33a;--jaune:#fff8ec;--bleu:#1f4f8f;--bleub:#e2ecfa;--rouge:#b42318;--rougeb:#fde7e4}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:860px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--vert),var(--vert2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.15rem;color:var(--vert)}
+.card h3{margin:14px 0 6px;font-size:1.02rem;color:var(--bleu)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--clair);border-left:5px solid var(--vert2);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.steps{list-style:none;padding:0!important;margin:0;counter-reset:st}
+.steps>li{position:relative;padding:12px 14px 12px 58px;margin:0 0 10px!important;background:#fff;border:1px solid var(--ligne);border-radius:12px}
+.steps>li::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:11px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps>li b.t{display:block;font-size:1.03rem;margin-bottom:2px}
+.go{display:inline-block;margin-top:6px;background:var(--vert);color:#fff!important;text-decoration:none;border-radius:99px;padding:5px 14px;font-weight:700;font-size:.9rem}
+.go.alt{background:var(--bleu)}
+.go:hover{filter:brightness(1.1)}
+figure{margin:12px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--ligne);border-radius:10px;background:#fff}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--vert)}
+input.r{border:0;border-bottom:2px dotted var(--vert2);background:#f7fbfa;font:inherit;padding:2px 6px;min-width:120px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfdfc}
+details.corr{margin-top:10px;border:1px dashed var(--vert2);border-radius:10px;padding:8px 12px;background:#fbfdfc}
+details.corr summary{cursor:pointer;font-weight:700;color:var(--vert)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.bank span{background:var(--bleub);color:var(--bleu);border-radius:99px;padding:2px 10px;font-weight:600;font-size:.9rem}
+.rendu{background:var(--bleub);border-left:5px solid var(--bleu);border-radius:10px;padding:10px 14px;margin:10px 0}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.go,details.corr{display:none!important}body{background:#fff;font-size:13px}.card,.steps>li{break-inside:avoid}a[style*="position:fixed"]{display:none!important}}
+</style><div class="w"><div class="top"><div class="k">Séquence 4 · Séance 3 · Fiche méthode</div><h1>📊 Déterminer le pourcentage d'erreur</h1><p>Le robot mBot mesure-t-il une distance avec précision ?</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div><p>Prénom : <input class="r"> &nbsp; Nom : <input class="r"> &nbsp; Classe : <input class="r" style="min-width:70px;width:80px"></p><div class="card"><h2>Avec le tableur</h2><ol><li>J'ouvre le fichier <b>« Calcul du pourcentage d'erreur »</b> (il est dans la liste de la séance, ou dans le dossier de la classe).</li><li>Je recopie <b>toutes mes valeurs</b> (programmées et mesurées) dans les bonnes cases. Le tableur calcule <b>tout seul</b> le pourcentage d'erreur.</li><li>J'enregistre le fichier dans mon <b>Drive</b>, avec le nom : <b>calcul du pourcentage d'erreur Prénom Nom</b>.</li></ol><figure><a href="img/tableur_pourcentage.jpg" target="_blank" rel="noopener"><img src="img/tableur_pourcentage.jpg" alt="Le tableau du tableur : valeur programmée, valeur mesurée, pourcentage d'erreur, valeur moyenne" loading="lazy" style="max-width:560px"></a><figcaption>Tant que les cases sont vides, le tableur affiche #DIV/0 ! : c'est normal. · clique sur l'image pour l'agrandir</figcaption></figure></div><div class="card"><h2>Comment ça se calcule ?</h2><div class="retenir">Pourcentage d'erreur = <b>écart ÷ valeur programmée × 100</b><br>(l'<b>écart</b>, c'est la différence entre la valeur mesurée et la valeur programmée, toujours comptée en positif)</div><p><b>Exemple :</b> programmé 20 cm, mesuré 19,5 cm → écart = 0,5 cm → 0,5 ÷ 20 × 100 = <b>2,5 %</b>.</p><p>✏️ Je peux aussi tester ici avec mes mesures :</p><div style="overflow-x:auto"><table id="pe"><tr><th>Valeur programmée (cm)</th><td><b>5</b></td><td><b>10</b></td><td><b>15</b></td><td><b>20</b></td><td><b>25</b></td></tr><tr><th>Valeur mesurée (cm)</th><td><input class="r m" data-p="5" inputmode="decimal" style="min-width:0;width:60px"></td><td><input class="r m" data-p="10" inputmode="decimal" style="min-width:0;width:60px"></td><td><input class="r m" data-p="15" inputmode="decimal" style="min-width:0;width:60px"></td><td><input class="r m" data-p="20" inputmode="decimal" style="min-width:0;width:60px"></td><td><input class="r m" data-p="25" inputmode="decimal" style="min-width:0;width:60px"></td></tr><tr><th>Pourcentage d'erreur</th><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr></table></div><p><b>Pourcentage d'erreur moyen : <span id="moy">—</span></b></p><script>
+(function(){var ins=document.querySelectorAll('#pe input.m'),es=document.querySelectorAll('#pe td.e');
+function calc(){var s=0,n=0;ins.forEach(function(i,k){var m=parseFloat(i.value.replace(',','.')),p=+i.dataset.p;
+if(isNaN(m)){es[k].textContent='—';return;}var e=Math.abs(m-p)/p*100;s+=e;n++;es[k].textContent=e.toFixed(1).replace('.',',')+' %';});
+document.getElementById('moy').textContent=n?(s/n).toFixed(1).replace('.',',')+' %':'—';}
+ins.forEach(function(i){i.addEventListener('input',calc);});})();
+</script></div><div class="rendu">📤 <b>Je rends mon travail :</b> je l'enregistre dans mon <b>Drive</b>, comme d'habitude.</div></div>
+<a href="../index.html#seq4-3" style="position:fixed;bottom:16px;left:16px;z-index:99999;background:#0f5c4d;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Retour à la séance</a>
+<script data-goatcounter="https://mrassi-techno5e.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script id="ouvre-ancre">(function(){function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;
+for(var n=el;n&&n!==document.body;n=n.parentElement){if(!n.id)continue;var t=document.querySelector('[aria-controls="'+n.id+'"],[data-pane="'+n.id+'"],[data-tab="'+n.id+'"],[data-target="#'+n.id+'"],[data-target="'+n.id+'"]');if(t&&t!==el)t.click();}
+setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"});el.style.transition="box-shadow .4s";el.style.boxShadow="0 0 0 4px #f2a33a";setTimeout(function(){el.style.boxShadow=""},2500)},150)}
+window.addEventListener("load",function(){setTimeout(go,250)});window.addEventListener("hashchange",go)})();</script>
+</body>
+</html>

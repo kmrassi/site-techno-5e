@@ -90,6 +90,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(HERE, "pages_seq1.py"), encoding="utf-8").read())   # -> P
 exec(open(os.path.join(HERE, "pages_seq2.py"), encoding="utf-8").read())
 exec(open(os.path.join(HERE, "pages_seq3.py"), encoding="utf-8").read())
+exec(open(os.path.join(HERE, "pages_seq4.py"), encoding="utf-8").read())
 
 def pg(rel, sous, typ="DOC"):
     """Page HTML issue d'un PDF (ou page de consignes)."""
@@ -312,35 +313,43 @@ s4 = {"id": "seq4", "n": "4", "t": "Le robot mBot",
             "Mesurer une distance avec le capteur à ultrasons",
             "Suivre un protocole et calculer un pourcentage d'erreur"],
       "seances": []}
-s4["seances"].append({"t": "Introduction — Description du robot",
-    "note": ["Complète les fonctions techniques du robot à l'aide du document. Range ton travail dans ton Drive, comme d'habitude."], "items": [
-    doc(drives(34)[0], "La nomenclature du robot mBot", "Document (PDF)", "DOC"),
-    doc(drives(34)[1], "Des fonctions aux solutions techniques", "Document (PDF)", "DOC"),
+s4["seances"].append({"t": "Introduction — Description du robot", "items": [
+    pg("seq4/c0_Consignes_Introduction.html", "Je commence ici : les étapes dans l'ordre", "CONSIGNES"),
+    pg("seq4/d01_Nomenclature_robot_mBot.html", "Vue éclatée et liste des pièces", "DOC"),
+    pg("seq4/d02_Fonctions_et_solutions_techniques.html", "Quelle pièce assure chaque fonction ? — tableau à compléter", "ACTIVITE"),
 ]})
-s4["seances"].append({"t": "Séance 1 — Mesurer une distance", "items": [
-    doc(drives(35)[0], "Déroulement de la séance 1", "Document (PDF)", "DOC"),
-    doc(drives(35)[1], "Téléverser un programme dans le mBot", "Tutoriel mBlock (PDF)", "TUTO"),
-    doc(drives(36)[0], "La chaîne d'information et d'énergie du mBot", "Document (PDF)", "DOC"),
+s4["seances"].append({"t": "Séance 1 — Découvrir le robot et le programmer", "items": [
+    pg("seq4/c1_Consignes_Seance1.html", "Je commence ici : les étapes de la séance dans l'ordre", "CONSIGNES"),
+    pg("seq4/d03_Tuto_Televerser_un_programme.html", "Envoyer le programme de l'ordinateur au robot", "TUTO"),
+    pg("seq4/d04_Chaine_information_energie_mBot.html", "Je range chaque pièce dans sa fonction (avec vérification)", "ACTIVITE"),
 ]})
 p = drives(37)
-s4["seances"].append({"t": "Séance 2", "items": [
-    doc(p[0], "Déroulement de la séance 2", "Document (PDF)", "DOC"),
-    doc(p[2], "Suivre un protocole", "Fiche méthode (PDF)", "TUTO"),
-    doc(p[3], "Téléverser un programme dans le mBot", "Tutoriel mBlock (PDF)", "TUTO"),
-    doc(p[1], "Éléments de synthèse — séance 2", "Synthèse (PDF)", "SYNTHESE"),
+s4["seances"].append({"t": "Séance 2 — Comparer distance programmée et distance mesurée", "items": [
+    pg("seq4/c2_Consignes_Seance2.html", "Je commence ici : les étapes de la séance dans l'ordre", "CONSIGNES"),
+    pg("seq4/d05_Suivre_un_protocole.html", "Le protocole de mesure en photos + tableau", "ACTIVITE"),
+    pg("seq4/d03_Tuto_Televerser_un_programme.html", "Envoyer le programme de l'ordinateur au robot", "TUTO"),
+    pg("seq4/d06_Synthese_Seance2_Capteur_ultrasons.html", "Capteur, ultrasons, protocole", "SYNTHESE"),
 ]})
-p = drives(38)
-s4["seances"].append({"t": "Séance 3 — Le protocole expérimental", "items": [
-    doc(p[0], "Déroulement de la séance 3", "Document (PDF)", "DOC"),
-    doc(p[2], "Calculer un pourcentage d'erreur", "Fiche méthode (PDF)", "TUTO"),
-    doc(p[3], "Tableur : calcul du pourcentage d'erreur", "Fichier .ods à télécharger", "FICHIER"),
-    doc(p[4], "Faire un graphique sur Google Sheets", "Vidéo", "VIDEO"),
-    doc(p[1], "Éléments de synthèse — séance 3", "Synthèse (PDF)", "SYNTHESE"),
+p3 = drives(38)
+s4["seances"].append({"t": "Séance 3 — Le pourcentage d'erreur", "items": [
+    pg("seq4/c3_Consignes_Seance3.html", "Je commence ici : les étapes de la séance dans l'ordre", "CONSIGNES"),
+    pg("seq4/d07_Calculer_le_pourcentage_d_erreur.html", "Avec le tableur (et un calculateur pour tester)", "ACTIVITE"),
+    doc(p3[3], "Tableur : calcul du pourcentage d'erreur", "Fichier .ods à télécharger", "FICHIER"),
+    doc(p3[4], "Faire un graphique sur Google Sheets", "Vidéo", "VIDEO"),
+    pg("seq4/d08_Synthese_Seance3_Performances.html", "Aucun objet n'est parfait : l'écart acceptable", "SYNTHESE"),
     act("seq4/01_Synthese_Protocole_capteur_ultrasons.html", code(39), "Synthèse — Le protocole avec le capteur à ultrasons", "Je retiens l'essentiel de la séance 3", "SYNTHESE"),
 ]})
 s4["seances"].append({"t": "🧠 Synthèse de la séquence", "items": [
     act("seq4/02_Synthese_Fonctions_solutions_capteurs.html", code(40), "Synthèse — Fonctions, solutions et capteurs", "Je retiens l'essentiel de la séquence", "SYNTHESE"),
 ]})
+ARCH.append({"t": "Séquence 4 — Le robot mBot", "seances": [
+    {"t": "Introduction", "items": [doc(drives(34)[0], "La nomenclature du robot mBot", "PDF", "DOC"), doc(drives(34)[1], "Des fonctions aux solutions techniques", "PDF", "DOC")]},
+    {"t": "Séance 1", "items": [doc(drives(35)[0], "Déroulement de la séance 1", "PDF", "DOC"), doc(drives(35)[1], "Téléverser un programme dans le mBot", "PDF", "TUTO"),
+        doc(drives(36)[0], "La chaîne d'information et d'énergie du mBot", "PDF (corrigé)", "CORRIGE")]},
+    {"t": "Séance 2", "items": [doc(p[0], "Déroulement de la séance 2", "PDF", "DOC"), doc(p[2], "Suivre un protocole", "PDF", "TUTO"),
+        doc(p[3], "Téléverser un programme dans le mBot", "PDF", "TUTO"), doc(p[1], "Éléments de synthèse — séance 2", "PDF", "SYNTHESE")]},
+    {"t": "Séance 3", "items": [doc(p3[0], "Déroulement de la séance 3", "PDF", "DOC"), doc(p3[2], "Calculer un pourcentage d'erreur", "PDF", "TUTO"),
+        doc(p3[1], "Éléments de synthèse — séance 3", "PDF", "SYNTHESE")]}]})
 S.append(s4)
 
 data = json.dumps(S, ensure_ascii=False, indent=0)

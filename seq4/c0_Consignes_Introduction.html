@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consignes — Introduction : le robot mBot</title>
+</head>
+<body>
+<style>
+:root{--vert:#0f5c4d;--vert2:#1a8a72;--clair:#e8f5f1;--fond:#f4f7f6;--txt:#1d2a28;--gris:#5f6f6a;--ligne:#dbe6e2;--accent:#f2a33a;--jaune:#fff8ec;--bleu:#1f4f8f;--bleub:#e2ecfa;--rouge:#b42318;--rougeb:#fde7e4}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--txt);line-height:1.6;font-size:17px}
+.w{max-width:860px;margin:0 auto;padding:22px 16px 90px}
+.top{background:linear-gradient(135deg,var(--vert),var(--vert2));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.top .k{font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:700}
+.top h1{margin:4px 0 4px;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.2}
+.top p{margin:0;opacity:.92}
+.card{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.15rem;color:var(--vert)}
+.card h3{margin:14px 0 6px;font-size:1.02rem;color:var(--bleu)}
+.card p{margin:6px 0}
+.card ul,.card ol{margin:6px 0;padding-left:24px}.card li{margin:4px 0}
+.info{background:var(--jaune);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0}
+.retenir{background:var(--clair);border-left:5px solid var(--vert2);border-radius:10px;padding:10px 14px;margin:10px 0}
+.alerte{background:var(--rougeb);border-left:5px solid var(--rouge);border-radius:10px;padding:10px 14px;margin:10px 0}
+.steps{list-style:none;padding:0!important;margin:0;counter-reset:st}
+.steps>li{position:relative;padding:12px 14px 12px 58px;margin:0 0 10px!important;background:#fff;border:1px solid var(--ligne);border-radius:12px}
+.steps>li::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:11px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps>li b.t{display:block;font-size:1.03rem;margin-bottom:2px}
+.go{display:inline-block;margin-top:6px;background:var(--vert);color:#fff!important;text-decoration:none;border-radius:99px;padding:5px 14px;font-weight:700;font-size:.9rem}
+.go.alt{background:var(--bleu)}
+.go:hover{filter:brightness(1.1)}
+figure{margin:12px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--ligne);border-radius:10px;background:#fff}
+figcaption{font-size:.86rem;color:var(--gris);margin-top:4px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--ligne);padding:7px 10px;text-align:left}
+th{background:var(--clair);color:var(--vert)}
+input.r{border:0;border-bottom:2px dotted var(--vert2);background:#f7fbfa;font:inherit;padding:2px 6px;min-width:120px;color:var(--bleu);font-weight:600}
+textarea{width:100%;min-height:70px;border:1px solid var(--ligne);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;background:#fbfdfc}
+details.corr{margin-top:10px;border:1px dashed var(--vert2);border-radius:10px;padding:8px 12px;background:#fbfdfc}
+details.corr summary{cursor:pointer;font-weight:700;color:var(--vert)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.bank span{background:var(--bleub);color:var(--bleu);border-radius:99px;padding:2px 10px;font-weight:600;font-size:.9rem}
+.rendu{background:var(--bleub);border-left:5px solid var(--bleu);border-radius:10px;padding:10px 14px;margin:10px 0}
+.src{font-size:.82rem;color:var(--gris);margin-top:18px}
+.pr{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.pr button{border:1px solid var(--ligne);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+@media print{.pr,.go,details.corr{display:none!important}body{background:#fff;font-size:13px}.card,.steps>li{break-inside:avoid}a[style*="position:fixed"]{display:none!important}}
+</style><div class="w"><div class="top"><div class="k">Séquence 4 · Introduction · Consignes</div><h1>📋 Ce que je dois faire pour découvrir le robot mBot</h1><p>Je découvre les pièces du robot et à quoi elles servent.</p></div><div class="pr"><button onclick="window.print()">🖨️ Imprimer / PDF</button></div><div class="card"><h2>🎯 À la fin de la séance, je sais…</h2><ul><li>nommer les <b>pièces</b> du robot mBot ;</li><li>dire quelle pièce assure chaque <b>fonction technique</b> (détecter, propulser, traiter, alimenter…).</li></ul></div><div class="card"><h2>✏️ Je suis les étapes dans l'ordre</h2><ol class="steps"><li><b class="t">Je découvre les pièces du robot</b>J'observe la vue éclatée du robot et sa nomenclature (la liste de ses pièces).<br><a class="go" href="d01_Nomenclature_robot_mBot.html">🔩 La nomenclature du mBot</a></li><li><b class="t">Je complète les fonctions techniques</b>À l'aide de la vue éclatée et du fichier 3D « eDrawing mBot », je trouve quelle pièce assure chaque fonction.<br><a class="go" href="d02_Fonctions_et_solutions_techniques.html">📄 Mon document élève</a></li><li><b class="t">Je range mon travail</b>J'enregistre mon travail dans mon Drive, comme d'habitude.</li></ol></div></div>
+<a href="../index.html#seq4-0" style="position:fixed;bottom:16px;left:16px;z-index:99999;background:#0f5c4d;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Retour à la séance</a>
+<script data-goatcounter="https://mrassi-techno5e.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script id="ouvre-ancre">(function(){function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;
+for(var n=el;n&&n!==document.body;n=n.parentElement){if(!n.id)continue;var t=document.querySelector('[aria-controls="'+n.id+'"],[data-pane="'+n.id+'"],[data-tab="'+n.id+'"],[data-target="#'+n.id+'"],[data-target="'+n.id+'"]');if(t&&t!==el)t.click();}
+setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"});el.style.transition="box-shadow .4s";el.style.boxShadow="0 0 0 4px #f2a33a";setTimeout(function(){el.style.boxShadow=""},2500)},150)}
+window.addEventListener("load",function(){setTimeout(go,250)});window.addEventListener("hashchange",go)})();</script>
+</body>
+</html>
