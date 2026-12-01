@@ -92,10 +92,10 @@ _tuto("seq3/d06_Tuto_Onshape_exporter_STL.html", "Comment exporter en STL pour i
        "Sélectionner le format « <b>STL</b> ».", "Sélectionner la résolution « <b>Fin</b> ».", "Cliquer sur « <b>Exportateur</b> »."])
 
 # =====================================================================
-# SÉANCE 3 — Simulation (document élève « séance 3 »)
+# SÉANCE 5 — Simulation (document élève « séance 3 »)
 # =====================================================================
-P["seq3/c3_Consignes_Seance3.html"] = ("Consignes — Séance 3", page(
- "Séquence 3 · Séance 3 · Consignes", "📋 Ce que je dois faire pendant la séance 3",
+P["seq3/c3_Consignes_Seance3.html"] = ("Consignes — Séance 5", page(
+ "Séquence 3 · Séance 5 · Consignes", "📋 Ce que je dois faire pendant la séance 5",
  "Le test de flexion en simulation : comment rendre le support conforme au cahier des charges ?",
  card("🎯 À la fin de la séance, je sais…", "<ul><li>utiliser une <b>simulation</b> pour tester la solidité d'une pièce ;</li><li>choisir le bon <b>matériau</b> et la bonne <b>épaisseur</b> ;</li><li>exporter ma pièce en <b>STL</b> pour l'imprimer en 3D.</li></ul>")
  + card("✏️ Je suis les étapes dans l'ordre", '<ol class="steps">'
@@ -109,8 +109,8 @@ P["seq3/c3_Consignes_Seance3.html"] = ("Consignes — Séance 3", page(
  + RANGE3("séance_3", "Activité_3")
 ))
 
-P["seq3/d07_Seance3_Doc_eleve_Simulation.html"] = ("Séance 3 — Document élève", page(
- "Séquence 3 · Séance 3 · Document élève", "🧊 Comment rendre le support conforme au cahier des charges ?", "Le support de sac à dos · Cycle 4 · Niveau cinquième", FICHE
+P["seq3/d07_Seance3_Doc_eleve_Simulation.html"] = ("Séance 5 — Document élève", page(
+ "Séquence 3 · Séance 5 · Document élève", "🧊 Comment rendre le support conforme au cahier des charges ?", "Le support de sac à dos · Cycle 4 · Niveau cinquième", FICHE
  + card("", row("support_3d.jpg", "Support de sac en 3D sur la table", "<p>Nous avons vu à la séance précédente qu'on peut agir sur plusieurs <b>paramètres</b> pour rendre le support plus résistant :</p><ul><li>modifier le <b>matériau</b> ;</li><li>modifier l'<b>épaisseur</b> ;</li><li>modifier la <b>forme</b>.</li></ul><p>Nous allons vérifier ces hypothèses avec un <b>outil de simulation</b>.</p>", 260)
    + '<div class="info"><b>Objectif :</b> par équipe, tester les 2 premières hypothèses en simulation pour choisir la meilleure solution.</div>')
  + card("I. Je modifie le matériau du support", "<p>J'ouvre l'assemblage du support dans <b>Onshape</b> et je remplace le <b>PLA</b> par de l'<b>acier</b>, puis j'observe le résultat. " + go("d05_Tuto_Onshape_modifier_materiau.html", "🧊 Tuto matériau", True) + "</p>"
@@ -130,7 +130,7 @@ P["seq3/d07_Seance3_Doc_eleve_Simulation.html"] = ("Séance 3 — Document élè
 ))
 
 P["seq3/d08_Synthese_Seance3_Simulation.html"] = ("Synthèse — La simulation de tenue mécanique", page(
- "Séquence 3 · Séance 3 · Synthèse", "🧠 Tester un objet : essai réel ou simulation", "Compétence : utiliser une simulation fournie pour valider la tenue mécanique d'un matériau",
+ "Séquence 3 · Séance 5 · Synthèse", "🧠 Tester un objet : essai réel ou simulation", "Compétence : utiliser une simulation fournie pour valider la tenue mécanique d'un matériau",
  card("Ce que je dois retenir", "<p>La <b>tenue mécanique</b> d'un matériau ou d'un objet technique peut être vérifiée de 2 façons :</p><ul><li>en faisant des <b>tests réels</b> ;</li><li>en faisant une <b>simulation</b> sur ordinateur.</li></ul>"
    '<div class="retenir"><b>La simulation de tenue mécanique</b> permet de <b>prévoir</b> comment un matériau va se comporter quand on lui applique des forces, <b>sans le tester en vrai</b>. Elle montre les <b>déformations</b> et calcule la <b>résistance à la rupture</b>.</div>')
  + card("Les avantages de la simulation", "<ul><li>On <b>gagne du temps et de l'argent</b> : pas besoin de faire des essais réels longs et chers.</li><li>On peut tester des situations <b>difficiles ou dangereuses</b> qu'on ne pourrait pas reproduire en vrai.</li><li>On peut <b>comparer plusieurs solutions</b> (matériaux, épaisseurs, formes) facilement.</li></ul>")
@@ -139,8 +139,8 @@ P["seq3/d08_Synthese_Seance3_Simulation.html"] = ("Synthèse — La simulation d
 # =====================================================================
 # SÉANCE 4 — Document élève « séance 1 » : pourquoi le support fléchit ?
 # =====================================================================
-P["seq3/c4_Consignes_Seance4.html"] = ("Consignes — Séance 4", page(
- "Séquence 3 · Séance 4 · Consignes", "📋 Ce que je dois faire pendant la séance 4",
+P["seq3/c4_Consignes_Seance4.html"] = ("Consignes — Séance 3", page(
+ "Séquence 3 · Séance 3 · Consignes", "📋 Ce que je dois faire pendant la séance 3",
  "Pourquoi le support de sac à dos fléchit-il trop ?",
  card("🎯 À la fin de la séance, je sais…", "<ul><li>lire un <b>cahier des charges</b> (exigences, contraintes) ;</li><li>suivre un <b>protocole de test</b> et mesurer un déplacement ;</li><li>dire si un objet est <b>conforme</b> ou non, et proposer des solutions.</li></ul>")
  + card("✏️ Je suis les étapes dans l'ordre", '<ol class="steps">'
@@ -159,8 +159,8 @@ P["seq3/d09_Presentation_de_la_sequence.html"] = ("Le support de sac à dos — 
  + card("Ce que je vais apprendre", "<ul><li>Repérer et expliquer les <b>choix de conception</b> (ergonomie, sécurité, développement durable).</li><li>Choisir un <b>matériau</b> selon ses caractéristiques.</li><li>Connaître les modes de sollicitation : <b>flexion</b> et <b>torsion</b>.</li><li>Utiliser une <b>simulation</b> et un <b>protocole de test</b> pour vérifier la solidité d'un objet.</li><li>Respecter les <b>exigences</b> d'un cahier des charges.</li></ul>")
 ))
 
-P["seq3/d10_Seance4_Doc_eleve_Pourquoi_le_support_flechit.html"] = ("Séance 4 — Pourquoi le support fléchit-il ?", page(
- "Séquence 3 · Séance 4 · Document élève", "🎒 Pourquoi le support fléchit-il excessivement ?", "Le support de sac à dos · Cycle 4 · Niveau cinquième", FICHE
+P["seq3/d10_Seance4_Doc_eleve_Pourquoi_le_support_flechit.html"] = ("Séance 3 — Pourquoi le support fléchit-il ?", page(
+ "Séquence 3 · Séance 3 · Document élève", "🎒 Pourquoi le support fléchit-il excessivement ?", "Le support de sac à dos · Cycle 4 · Niveau cinquième", FICHE
  + card("La situation", "<p>Un support de sac à dos fixé sur le bord de la table de classe <b>se déforme beaucoup</b>, et il peut même <b>casser</b> quand on y accroche un sac. Nous voulons en connaître la cause et le modifier pour que ça n'arrive plus.</p>" + fig("cas_utilisation.jpg", "Le support de sac à dos sert à ranger le sac d'école et doit se fixer simplement", "", 520)
    + "<p><b>Problème :</b> pourquoi le support fléchit-il excessivement ?</p><p><b>Objectif :</b> par équipe, faire plusieurs tests et vérifier la <b>tenue mécanique</b> du support.</p>")
  + card("Le test", row("support_sac.jpg", "Le support fixé sur la table qui fléchit sous le poids du sac", "<p><b>Matériel :</b> un réglet, 2 supports de sac à dos, des sacs à dos de masses différentes.</p><p><b>Protocole :</b></p><ol><li>Je place les 2 supports sur la table.</li><li>Je <b>pèse</b> le sac à dos.</li><li>J'<b>accroche</b> le sac sur 1 support.</li><li>Je <b>mesure le déplacement</b> de l'extrémité avec le réglet.</li></ol>", 260)
@@ -175,7 +175,7 @@ P["seq3/d10_Seance4_Doc_eleve_Pourquoi_le_support_flechit.html"] = ("Séance 4 �
 ))
 
 P["seq3/d11_Synthese_Seance4_Cahier_des_charges.html"] = ("Synthèse — Le cahier des charges", page(
- "Séquence 3 · Séance 4 · Synthèse", "🧠 Concevoir un objet : le cahier des charges", "Compétence : repérer et expliquer les choix de conception (ergonomie, sécurité, développement durable)",
+ "Séquence 3 · Séance 3 · Synthèse", "🧠 Concevoir un objet : le cahier des charges", "Compétence : repérer et expliquer les choix de conception (ergonomie, sécurité, développement durable)",
  card("Ce que je dois retenir", "<p>Quand il conçoit un objet technique, le concepteur suit le <b>cahier des charges</b> pour faire ses choix (ergonomie, sécurité, développement durable). Ces choix doivent respecter les <b>contraintes</b> et les <b>exigences</b>.</p>"
    "<ul><li><b>Cahier des charges</b> : document qui décrit clairement les <b>besoins du client</b>. Il garantit que le produit final répond à ces besoins, respecte les contraintes et les exigences, et qu'il est livré à temps et dans le budget.</li>"
    "<li><b>Contraintes</b> : les <b>limites</b> à respecter pendant le projet.</li>"
@@ -186,8 +186,8 @@ P["seq3/d11_Synthese_Seance4_Cahier_des_charges.html"] = ("Synthèse — Le cahi
 # =====================================================================
 # SÉANCE 5 — Document élève « séance 2 » : sollicitations
 # =====================================================================
-P["seq3/c5_Consignes_Seance5.html"] = ("Consignes — Séance 5", page(
- "Séquence 3 · Séance 5 · Consignes", "📋 Ce que je dois faire pendant la séance 5",
+P["seq3/c5_Consignes_Seance5.html"] = ("Consignes — Séance 4", page(
+ "Séquence 3 · Séance 4 · Consignes", "📋 Ce que je dois faire pendant la séance 4",
  "Que se passe-t-il quand on applique une force sur une pièce ?",
  card("🎯 À la fin de la séance, je sais…", "<ul><li>ce qu'est une <b>sollicitation mécanique</b> : <b>flexion</b> et <b>torsion</b> ;</li><li>ce qui rend une pièce plus ou moins solide : <b>matériau</b>, <b>épaisseur</b>, <b>longueur</b>, <b>position</b> ;</li><li>proposer des solutions pour rendre le support conforme.</li></ul>")
  + card("✏️ Je suis les étapes dans l'ordre", '<ol class="steps">'
@@ -199,8 +199,8 @@ P["seq3/c5_Consignes_Seance5.html"] = ("Consignes — Séance 5", page(
  + RANGE3("séance_2", "Activité_2")
 ))
 
-P["seq3/d12_Seance5_Doc_eleve_Sollicitation_mecanique.html"] = ("Séance 5 — Que se passe-t-il lors d'une sollicitation mécanique ?", page(
- "Séquence 3 · Séance 5 · Document élève", "🔧 Que se passe-t-il lors d'une sollicitation mécanique ?", "Le support de sac à dos · Cycle 4 · Niveau cinquième", FICHE
+P["seq3/d12_Seance5_Doc_eleve_Sollicitation_mecanique.html"] = ("Séance 4 — Que se passe-t-il lors d'une sollicitation mécanique ?", page(
+ "Séquence 3 · Séance 4 · Document élève", "🔧 Que se passe-t-il lors d'une sollicitation mécanique ?", "Le support de sac à dos · Cycle 4 · Niveau cinquième", FICHE
  + card("I. Que se passe-t-il quand on exerce une force sur une pièce ?", "<p><b>Objectif :</b> par équipe, tester des échantillons de différentes tailles ou matériaux et observer comment ils réagissent quand on leur applique une force.</p>"
    + row("protocole_essai.jpg", "Montage d'essai : échantillon serré sur la table, masse de 500 g accrochée au bout", "<p><b>Matériel :</b> un réglet, des échantillons de matériaux, une masse de 500 g, un serre-joint ou le dispositif de test.</p><p><b>Protocole :</b></p><ol><li>Je fixe l'échantillon sur la table avec le serre-joint (sur sa <b>zone de serrage</b> de 40 mm) ou sur le dispositif de test.</li><li>J'accroche la <b>masse de 500 g</b> dans le trou de l'échantillon.</li><li>Je mesure le <b>déplacement de l'extrémité</b> avec le réglet.</li></ol>", 260))
  + card("Les 4 cas à tester", "<h3>1<sup>er</sup> cas : le matériau</h3><p>2 échantillons de <b>2 matériaux différents</b> (PVC expansé 3 mm et acier 3 mm) : je mets la charge et je mesure le déplacement.</p><p>Constat :</p><textarea></textarea>"
@@ -213,7 +213,7 @@ P["seq3/d12_Seance5_Doc_eleve_Sollicitation_mecanique.html"] = ("Séance 5 — Q
 ))
 
 P["seq3/d13_Synthese_Seance5_Flexion_torsion.html"] = ("Synthèse — Flexion et torsion", page(
- "Séquence 3 · Séance 5 · Synthèse", "🧠 La tenue mécanique : flexion et torsion", "Compétence : choisir un matériau parmi plusieurs selon ses caractéristiques",
+ "Séquence 3 · Séance 4 · Synthèse", "🧠 La tenue mécanique : flexion et torsion", "Compétence : choisir un matériau parmi plusieurs selon ses caractéristiques",
  card("Ce que je dois retenir", "<p>Quand on conçoit un objet technique, on choisit le <b>matériau</b> selon ses caractéristiques (solidité, isolant, transparence…).</p><p>La solidité d'un matériau dépend de la façon dont on le force : ce sont les <b>modes de sollicitation</b> (flexion, torsion…), qu'on appelle aussi <b>efforts</b>.</p>"
    "<ul><li><b>Tenue mécanique</b> : la capacité d'un matériau à <b>résister</b> aux déformations et à la <b>rupture</b> quand on lui applique des forces.</li><li><b>Sollicitation mécanique</b> : une <b>force</b> qui s'exerce sur un objet et qui peut le <b>déformer</b> ou le <b>casser</b>.</li></ul>")
  + card("Flexion et torsion", "<p><b>La flexion</b> : une force qui tend à <b>courber</b> un objet.</p>" + fig("flexion.jpg", "Flexion : une poutre qui se courbe sous une force", "", 460)
