@@ -282,6 +282,9 @@ s3["seances"].append({"t": "Séance 4 — Que se passe-t-il quand on force sur u
     pg("seq3/d12_Seance5_Doc_eleve_Sollicitation_mecanique.html", "4 cas à tester + l'effort trop fort", "ACTIVITE"),
     pg("seq3/d13_Synthese_Seance5_Flexion_torsion.html", "Tenue mécanique, flexion, torsion", "SYNTHESE"),
 ]})
+s3["seances"].append({"t": "Séance 4 bis — Comparer deux solutions : le support et le crochet en S", "items": [
+    pg("seq3/d15_Comparer_support_et_crochet_en_S.html", "J'observe, je teste et je compare avec le cahier des charges", "ACTIVITE"),
+]})
 s3["seances"].append({"t": "Séance 5 — Le test de flexion", "items": [
     pg("seq3/c3_Consignes_Seance3.html", "Je commence ici : les étapes de la séance dans l'ordre", "CONSIGNES"),
     pg("seq3/d07_Seance3_Doc_eleve_Simulation.html", "Matériau, épaisseur, export STL — questions à compléter", "ACTIVITE"),

@@ -221,6 +221,78 @@ P["seq3/d13_Synthese_Seance5_Flexion_torsion.html"] = ("Synthèse — Flexion et
 ))
 
 # =====================================================================
+# SÉANCE 4 BIS — Comparer deux solutions (crochet en S imprimé en 3D)
+# =====================================================================
+def coche(name):
+    return (f'<label style="margin-right:10px"><input type="radio" name="{name}"> Oui</label>'
+            f'<label><input type="radio" name="{name}"> Non</label>')
+
+def ligne_comp(q, n):
+    return f'<tr><td>{q}</td><td><input class="r" style="min-width:0;width:100%" aria-label="Support : {q}"></td><td><input class="r" style="min-width:0;width:100%" aria-label="Crochet : {q}"></td></tr>'
+
+P["seq3/d15_Comparer_support_et_crochet_en_S.html"] = ("Comparer deux solutions : le support et le crochet en S", page(
+ "Séquence 3 · Séance 4 bis · Document élève", "⚖️ Deux solutions pour accrocher mon sac : laquelle est la meilleure ?",
+ "Le support de sac à dos ou le crochet en S imprimé en 3D · Cycle 4 · Niveau cinquième", FICHE
+ + card("Le problème", "<p>Pour accrocher un sac au bord de la table, on peut imaginer <b>plusieurs solutions</b>. "
+   "Aujourd'hui, je compare <b>deux objets</b> pour savoir lequel respecte le mieux le <b>cahier des charges</b>.</p>"
+   '<div style="display:flex;gap:14px;flex-wrap:wrap">'
+   '<figure style="flex:1;min-width:240px"><img src="img/support_sac.jpg" alt="Solution A : le support de sac qui avance au-dessus du vide" loading="lazy"><figcaption><b>Solution A</b> : le support de la séquence. Le bras avance <b>loin</b> du bord de la table.</figcaption></figure>'
+   '<figure style="flex:1;min-width:240px"><img src="img/crochet_s.svg" alt="Solution B : le crochet en S qui pince le bord de la table" loading="lazy"><figcaption><b>Solution B</b> : le crochet en S, imprimé en 3D. Il <b>pince</b> le bord et le sac pend <b>tout près</b> de la table.</figcaption></figure>'
+   '</div>'
+   '<div class="info">💡 Le professeur a imprimé un crochet en S au Fab Lab. Je peux le prendre en main et l\'essayer sur la table.</div>')
+ + card("I. J'observe les deux solutions", "<p>Je complète le tableau avec des mots simples.</p>"
+   "<div style=\"overflow-x:auto\"><table><tr><th>Question</th><th>Solution A : support</th><th>Solution B : crochet en S</th></tr>"
+   + ligne_comp("Comment se fixe-t-il sur la table ?", 1)
+   + ligne_comp("Faut-il un outil pour l'installer ?", 2)
+   + ligne_comp("Quel procédé de fabrication ?", 3)
+   + ligne_comp("Quel matériau ?", 4)
+   + ligne_comp("Où pend le sac (loin ou près de la table) ?", 5)
+   + ligne_comp("Beaucoup ou peu de matière ?", 6)
+   + "</table></div>"
+   '<details class="corr"><summary>👀 Je vérifie mes réponses</summary><ul>'
+   "<li><b>Fixation</b> : les deux se glissent sur le bord de la table, comme une pince. Aucun des deux n'a besoin de vis ni d'outil.</li>"
+   "<li><b>Procédé</b> : les deux sont fabriqués par <b>impression 3D</b> (on ajoute de la matière couche par couche).</li>"
+   "<li><b>Matériau</b> : du plastique, souvent du <b>PLA</b>.</li>"
+   "<li><b>Position du sac</b> : avec le support A, le sac est <b>loin</b> du bord. Avec le crochet B, le sac est <b>collé</b> au bord de la table.</li>"
+   "<li><b>Matière</b> : le crochet B utilise <b>moins de matière</b>, il est plus fin.</li></ul></details>")
+ + card("II. Je réfléchis : où la pièce va-t-elle plier ?", "<p>Je me souviens de la séance 4 : plus le bras est <b>long</b>, plus la pièce <b>fléchit</b>.</p>"
+   "<ol><li>Pour quelle solution la distance entre le bord de la table et le sac est-elle la plus <b>courte</b> ? <input class=\"r\"></li>"
+   "<li>D'après moi, quelle solution va le moins fléchir ? Pourquoi ?<textarea></textarea></li>"
+   "<li>Sur le crochet en S, quelle partie risque de <b>s'ouvrir</b> ou de <b>casser</b> si le sac est trop lourd ?<textarea></textarea></li></ol>"
+   '<details class="corr"><summary>👀 Je vérifie mes réponses</summary><ul>'
+   "<li>Le crochet B tient le sac <b>plus près</b> du bord : le bras est plus court, donc il fléchit en général <b>moins</b>.</li>"
+   "<li>Mais le crochet est <b>fin</b> : la <b>pince</b> peut s'ouvrir et le <b>bas du crochet</b> peut se déformer. C'est encore de la <b>flexion</b>.</li></ul></details>")
+ + card("III. Je teste le crochet en S avec mon équipe", "<p>J'utilise le <b>même protocole</b> qu'à la séance 3.</p>"
+   '<ol class="steps">'
+   '<li><b class="t">J\'installe le crochet</b>Je le glisse sur le bord de la table, sans outil.</li>'
+   '<li><b class="t">J\'accroche une masse</b>Je commence par 2 kg, puis j\'augmente petit à petit.</li>'
+   '<li><b class="t">Je mesure</b>Avec le réglet, je mesure de combien le bas du crochet <b>descend</b> (le déplacement), en mm.</li>'
+   '<li><b class="t">Je m\'arrête si…</b>la pince s\'ouvre ou le crochet blanchit / se tord. Je préviens le professeur.</li>'
+   '</ol>'
+   + tableau_mesures()
+   + '<div class="alerte">⚠️ Je ne mets jamais mes pieds sous les masses. Je reste calme et j\'ajoute les masses doucement.</div>')
+ + card("IV. Je compare avec le cahier des charges", fig("cahier_des_charges.jpg", "Cahier des charges du support de sac", "Le cahier des charges de la séquence", 760)
+   + "<p>Pour chaque exigence, je coche si la solution la respecte.</p>"
+   "<div style=\"overflow-x:auto\"><table><tr><th>Exigence</th><th>Solution A : support</th><th>Solution B : crochet en S</th></tr>"
+   f"<tr><td><b>Se fixer simplement</b> (sans outil)</td><td>{coche('a1')}</td><td>{coche('b1')}</td></tr>"
+   f"<tr><td><b>Déformation</b> : moins de 4 mm avec 17 kg</td><td>{coche('a2')}</td><td>{coche('b2')}</td></tr>"
+   f"<tr><td><b>Encombrement</b> : le sac ne doit pas être sous la table</td><td>{coche('a3')}</td><td>{coche('b3')}</td></tr>"
+   f"<tr><td><b>Fabriqué au collège</b> avec l'imprimante 3D</td><td>{coche('a4')}</td><td>{coche('b4')}</td></tr>"
+   "</table></div>"
+   '<details class="corr"><summary>👀 Je vérifie mes réponses</summary><ul>'
+   "<li><b>Se fixer simplement</b> : oui pour les deux.</li>"
+   "<li><b>Fabriqué au collège</b> : oui pour les deux, avec l'imprimante 3D.</li>"
+   "<li><b>Déformation</b> : je réponds avec <b>mes mesures</b> (pour A, je reprends celles de la séance 3).</li>"
+   "<li><b>Encombrement</b> : avec le crochet, le sac pend <b>contre</b> le bord de la table. Je regarde s'il gêne les jambes de l'élève assis.</li></ul></details>")
+ + card("V. Je conclus", "<ol><li>Quelle solution choisirais-tu pour la classe ? Pourquoi ?<textarea></textarea></li>"
+   "<li>Propose <b>une amélioration</b> pour le crochet en S (forme, épaisseur, matériau…).<textarea></textarea></li></ol>"
+   '<div class="retenir">🧠 <b>Je retiens :</b> pour un même besoin, il existe <b>plusieurs solutions</b>. '
+   "Pour choisir la meilleure, on les <b>compare</b> avec le <b>cahier des charges</b> : on observe, on <b>teste</b>, puis on décide. "
+   "Une pièce qui tient la charge <b>près de son point de fixation</b> fléchit moins.</div>")
+ + RANGE3("séance_4", "Activité_comparaison")
+))
+
+# =====================================================================
 # CORRECTION
 # =====================================================================
 P["seq3/d14_Correction_de_la_sequence.html"] = ("Correction — Le support de sac à dos", page(
