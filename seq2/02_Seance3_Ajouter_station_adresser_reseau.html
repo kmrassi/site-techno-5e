@@ -277,6 +277,39 @@ textarea.field{min-height:74px;resize:vertical}
 .defi{font-family:var(--mono);font-size:1.8rem;letter-spacing:.12em;margin:4px 0 10px;color:var(--blue)}
 .mono-lines{font-family:var(--mono);font-size:.92rem}
 .node.new .lbl{fill:var(--cable)}
+
+/* ---------- Animation conversion binaire <-> décimal ---------- */
+.an-top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:4px 0 12px}
+.an-pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.an-pick .field{width:120px;text-align:center;font-size:1.05rem}
+.an-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;max-width:640px}
+.an-col{display:grid;gap:6px;text-align:center;border-radius:10px;padding:6px 2px;transition:background .3s,opacity .4s,box-shadow .3s}
+.an-col.act{background:var(--amber-bg);box-shadow:0 0 0 2px var(--amber)}
+.an-col.off{opacity:.38}
+.an-cap{font-size:.72rem;color:var(--ink-soft);min-height:1.2em}
+.an-w{font-weight:700;font-size:.95rem;color:var(--blue);background:var(--surface-2);border-radius:999px;padding:3px 0;opacity:0;transform:translateY(-10px);transition:opacity .35s,transform .35s}
+.an-w.show{opacity:1;transform:none}
+.an-b{font-family:var(--mono);font-size:clamp(1.1rem,3.6vw,1.6rem);font-weight:600;border:2px solid var(--line);border-radius:8px;padding:6px 0;background:var(--surface);transition:background .3s,border-color .3s,color .3s}
+.an-b.one{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.an-b.empty{color:var(--ink-soft);border-style:dashed}
+.an-b.pop{animation:anPop .45s}
+.an-tok{font-family:var(--mono);font-size:.92rem;font-weight:700;min-height:1.9em;display:grid;place-items:center;border-radius:999px;opacity:0;transform:translateY(-16px) scale(.6);transition:opacity .35s,transform .35s}
+.an-tok.show{opacity:1;transform:none}
+.an-tok.yes{background:var(--ok-bg);color:var(--ok)}
+.an-tok.no{color:var(--ink-soft)}
+.an-res{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-2);max-width:640px}
+.an-res .lab{font-weight:600}
+.an-num{font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--blue);min-width:3ch;display:inline-block}
+.an-num.pulse{animation:anPop .5s}
+.an-det{font-family:var(--mono);font-size:.98rem;color:var(--ink-soft)}
+.an-say{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--amber);padding:12px 14px;border-radius:0 8px 8px 0;font-size:1.05rem;min-height:3.4em;max-width:640px}
+.an-say b{color:var(--blue)}
+.an-prog{height:6px;background:var(--line);border-radius:3px;max-width:640px;margin-top:12px;overflow:hidden}
+.an-prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.an-ctrl{margin-top:12px}
+@media (max-width:520px){.an-cap{font-size:.6rem;overflow:visible;white-space:nowrap}.an-tok{font-size:.72rem}.an-w{font-size:.8rem}}
+@keyframes anPop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.an-col,.an-w,.an-b,.an-tok,.an-prog i{transition:none}.an-b.pop,.an-num.pulse{animation:none}}
 </style>
 </head>
 <body>
@@ -480,7 +513,33 @@ textarea.field{min-height:74px;resize:vertical}
 <!-- ============ 4. EXERCICE 3 ============ -->
 <section class="panel" id="p-ex3" role="tabpanel" aria-labelledby="t-ex3" hidden>
   <p class="lede">Le système binaire est le langage utilisé par les ordinateurs pour coder les informations et pour calculer. Chaque bit vaut 0 ou 1, et chaque position a un poids.</p>
-  <div class="card">
+  <div class="card" id="anim">
+    <h3 class="h3">Comprendre la conversion pas à pas</h3>
+    <div class="an-top">
+      <div class="seg" id="anSeg" role="group" aria-label="Sens de la conversion">
+        <button aria-pressed="true" data-dir="b2d">Binaire → Décimal</button>
+        <button aria-pressed="false" data-dir="d2b">Décimal → Binaire</button>
+      </div>
+      <div class="an-pick">
+        <label class="small muted" for="anIn" id="anInLab">Octet :</label>
+        <input class="field mono" id="anIn" autocomplete="off">
+        <span id="anEx"></span>
+        <button class="btn quiet" id="anRnd">Au hasard</button>
+      </div>
+    </div>
+    <div class="an-grid" id="anGrid"></div>
+    <div class="an-res"><span class="lab" id="anLab">Total</span><span class="an-num" id="anNum">0</span><span class="an-det" id="anDet"></span></div>
+    <p class="an-say" id="anSay" aria-live="polite"></p>
+    <div class="an-prog"><i id="anBar"></i></div>
+    <div class="row an-ctrl">
+      <button class="btn quiet" id="anPrev">◀ Retour</button>
+      <button class="btn" id="anNext">Étape suivante ▶</button>
+      <button class="btn ghost" id="anPlay">▶▶ Lecture auto</button>
+      <button class="btn quiet" id="anReset">Recommencer</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
     <h3 class="h3">Le convertisseur d’octet</h3>
     <p class="small muted">Clique sur les bits pour les passer de 0 à 1.</p>
     <div class="bits" id="bits"></div>
@@ -731,6 +790,116 @@ $("#btnDefi").onclick=()=>{const v=$("#defiIn").value.trim();if(!v)return;fTot++
   const on=W.filter((w,i)=>defi.toString(2).padStart(8,"0")[i]==="1");setFb("defiFb",ok,ok?"Exact !":`Non : ${on.join(" + ")} = <strong>${defi}</strong>.`);$("#defiScore").textContent=`Score : ${fOk} / ${fTot}`};
 $("#defiIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("#btnDefi").click()});
 $("#btnDefiNext").onclick=newDefi;newDefi();
+})();
+</script>
+<script>
+/* ===== Animation : conversion binaire <-> décimal pas à pas ===== */
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const W=[128,64,32,16,8,4,2,1];
+const EX={b2d:["00000101","10000000","11111111"],d2b:[10,100,200,255]};
+const DEF={b2d:"01001101",d2b:100};
+const DELAY=2800;
+let dir="b2d",steps=[],k=0,timer=null,prev=null;
+
+/* Construction de la grille */
+const grid=$("#anGrid"),cols=[];
+W.forEach((w,i)=>{const c=document.createElement("div");c.className="an-col";
+  c.innerHTML=`<span class="an-cap">${i===0?"gauche":i===7?"droite":""}</span><span class="an-w">${w}</span><span class="an-b">0</span><span class="an-tok"></span>`;
+  grid.appendChild(c);cols.push({c,w:c.querySelector(".an-w"),b:c.querySelector(".an-b"),t:c.querySelector(".an-tok")})});
+
+/* ---- Étapes : Binaire -> Décimal ---- */
+function stepsB2D(str){
+  const B=str.split("").map(Number),S=[];const tot=B.reduce((a,b,i)=>a+b*W[i],0);
+  const base={w:false,bits:B,act:-1,off:[],tok:[],lab:"Total",num:"?",det:""};
+  S.push({...base,say:`Voici l’octet <b>${str}</b>. Il est fait de 8 bits : des 0 et des 1. Pour trouver le nombre qu’il représente, on va donner une valeur à chaque case.`});
+  S.push({...base,w:true,say:`Chaque case a un <b>poids</b> (une valeur). On part de la droite : la dernière case vaut <b>1</b>. Ensuite, chaque case vaut <b>le double</b> de sa voisine : 1, 2, 4, 8, 16, 32, 64, 128.`});
+  let sum=0,used=[];
+  for(let i=0;i<8;i++){
+    if(B[i]){sum+=W[i];used.push(W[i])}
+    const tok=[],off=[];for(let j=0;j<=i;j++){tok[j]=B[j]?{t:"+"+W[j],c:"yes"}:{t:"0",c:"no"};if(j<i&&!B[j])off.push(j)}
+    S.push({...base,w:true,act:i,off,tok,num:sum,det:used.length?used.join(" + "):"",
+      say:B[i]?`Case <b>${W[i]}</b> : le bit vaut <b>1</b> → on <b>compte</b> ${W[i]}. Total : <b>${sum}</b>.`
+              :`Case <b>${W[i]}</b> : le bit vaut <b>0</b> → on <b>ne compte pas</b> ${W[i]}.`});
+  }
+  const off=B.map((b,i)=>b?-1:i).filter(i=>i>=0),tok=B.map((b,i)=>b?{t:"+"+W[i],c:"yes"}:{t:"0",c:"no"});
+  S.push({...base,w:true,off,tok,num:tot,det:used.length?used.join(" + ")+" = "+tot:"aucun bit à 1",
+    say:`Terminé ! On additionne les poids des cases à 1 : <b>${str}</b> en binaire = <b>${tot}</b> en décimal.`});
+  return S}
+
+/* ---- Étapes : Décimal -> Binaire ---- */
+function stepsD2B(n){
+  const S=[],E=Array(8).fill(null);const bin=n.toString(2).padStart(8,"0");
+  const base={w:false,bits:E,act:-1,off:[],tok:[],lab:"Il reste",num:n,det:""};
+  S.push({...base,say:`On veut écrire le nombre <b>${n}</b> en binaire, avec 8 cases. Au départ, il reste <b>${n}</b> à « ranger » dans les cases.`});
+  S.push({...base,w:true,say:`Chaque case a un poids : 128, 64, 32, 16, 8, 4, 2, 1. On les teste <b>un par un, de gauche à droite</b>, du plus grand au plus petit.`});
+  let r=n;const bits=E.slice(),tok=[];
+  for(let i=0;i<8;i++){
+    const w=W[i],ok=w<=r,before=r;
+    bits[i]=ok?1:0;tok[i]=ok?{t:"−"+w,c:"yes"}:{t:"0",c:"no"};if(ok)r-=w;
+    const off=[];for(let j=0;j<i;j++)if(!bits[j])off.push(j);
+    S.push({...base,w:true,bits:bits.slice(),act:i,off,tok:tok.slice(),num:r,
+      det:ok?`${before} − ${w} = ${r}`:`${w} > ${before}`,
+      say:ok?`Est-ce que <b>${w}</b> rentre dans <b>${before}</b> ? <b>Oui</b> → on écrit <b>1</b> et on enlève ${w} : il reste <b>${r}</b>.`
+            :before===0?`Il reste 0 : plus rien à ranger → on écrit <b>0</b> dans la case ${w}.`
+            :`Est-ce que <b>${w}</b> rentre dans <b>${before}</b> ? <b>Non</b>, ${w} est plus grand que ${before} → on écrit <b>0</b>.`});
+  }
+  const used=W.filter((w,i)=>bits[i]);
+  S.push({...base,w:true,bits:bits.slice(),off:bits.map((b,i)=>b?-1:i).filter(i=>i>=0),tok:tok.slice(),num:0,
+    det:"Vérification : "+(used.length?used.join(" + "):"0")+" = "+n,
+    say:`Il reste 0 : c’est fini ! <b>${n}</b> en décimal = <b>${bin}</b> en binaire.`});
+  return S}
+
+/* ---- Affichage d'une étape ---- */
+function show(){
+  const s=steps[k];
+  cols.forEach((C,i)=>{
+    const wasShown=prev&&prev.w;C.w.style.transitionDelay=(s.w&&!wasShown&&!reduce)?((7-i)*140)+"ms":"0ms";
+    C.w.classList.toggle("show",s.w);
+    const b=s.bits[i];C.b.textContent=b===null?"?":b;C.b.classList.toggle("one",b===1);C.b.classList.toggle("empty",b===null);
+    const changed=prev&&prev.bits[i]!==b;
+    if((changed||s.act===i)&&!reduce){C.b.classList.remove("pop");void C.b.offsetWidth;C.b.classList.add("pop")}
+    C.c.classList.toggle("act",s.act===i);C.c.classList.toggle("off",s.off.includes(i));
+    const t=s.tok[i];C.t.textContent=t?t.t:"";C.t.className="an-tok"+(t?" show "+t.c:"");
+  });
+  $("#anLab").textContent=s.lab;
+  const num=$("#anNum");if(String(num.textContent)!==String(s.num)&&!reduce){num.classList.remove("pulse");void num.offsetWidth;num.classList.add("pulse")}
+  num.textContent=s.num;$("#anDet").textContent=s.det;$("#anSay").innerHTML=s.say;
+  $("#anBar").style.width=(k/(steps.length-1)*100)+"%";
+  $("#anPrev").disabled=k===0;$("#anNext").disabled=k===steps.length-1;
+  prev=s}
+
+function stop(){clearInterval(timer);timer=null;$("#anPlay").textContent="▶▶ Lecture auto"}
+function play(){if(k===steps.length-1){k=0;prev=null;show()}
+  $("#anPlay").textContent="⏸ Pause";timer=setInterval(()=>{if(k<steps.length-1){k++;show()}if(k===steps.length-1)stop()},DELAY)}
+
+/* ---- Saisie ---- */
+function build(val){stop();
+  steps=dir==="b2d"?stepsB2D(val):stepsD2B(val);k=0;prev=null;
+  $("#anIn").value=val;$("#anIn").classList.remove("ko");show()}
+function readInput(){const v=$("#anIn").value.trim();
+  if(dir==="b2d"){if(/^[01]{1,8}$/.test(v))return build(v.padStart(8,"0"));
+    $("#anIn").classList.add("ko");$("#anSay").innerHTML="Écris un octet avec seulement des <b>0</b> et des <b>1</b> (8 chiffres maximum).";}
+  else{if(/^\d{1,3}$/.test(v)&&+v<=255)return build(+v);
+    $("#anIn").classList.add("ko");$("#anSay").innerHTML="Écris un nombre entier entre <b>0</b> et <b>255</b>.";}}
+function setDir(d){dir=d;
+  document.querySelectorAll("#anSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dir===d));
+  $("#anInLab").textContent=d==="b2d"?"Octet :":"Nombre :";
+  $("#anIn").setAttribute("inputmode","numeric");$("#anIn").maxLength=d==="b2d"?8:3;
+  $("#anEx").innerHTML="";EX[d].forEach(x=>{const b=document.createElement("button");b.className="btn quiet";b.textContent=x;b.onclick=()=>build(x);$("#anEx").appendChild(b);$("#anEx").append(" ")});
+  build(DEF[d])}
+
+document.querySelectorAll("#anSeg button").forEach(b=>b.onclick=()=>setDir(b.dataset.dir));
+$("#anIn").addEventListener("keydown",e=>{if(e.key==="Enter")readInput()});
+$("#anIn").addEventListener("change",readInput);
+$("#anRnd").onclick=()=>{const n=Math.floor(Math.random()*256);build(dir==="b2d"?n.toString(2).padStart(8,"0"):n)};
+$("#anNext").onclick=()=>{stop();if(k<steps.length-1){k++;show()}};
+$("#anPrev").onclick=()=>{stop();if(k>0){k--;show()}};
+$("#anReset").onclick=()=>{stop();k=0;prev=null;show()};
+$("#anPlay").onclick=()=>timer?stop():play();
+setDir("b2d");
 })();
 </script>
 
